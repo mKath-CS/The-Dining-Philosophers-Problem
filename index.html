@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر الحكماء وملاعق الأرز | Spoons & Sages Lab</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="brand">
+        <div class="brand-icon">🍚</div>
+        <div>
+          <h1 id="app-title">مختبر الحكماء وملاعق الأرز</h1>
+          <p id="app-subtitle">محاكاة تفاعلية لمشكلة التزامن والجمود في نظم التشغيل (Dining Philosophers)</p>
+        </div>
+      </div>
+      <button id="lang-toggle" class="btn btn-outline" type="button">English</button>
+    </header>
+
+    <!-- Control Bar & Algorithms -->
+    <section class="control-bar card">
+      <div class="control-group">
+        <label for="algo-select" id="lbl-algo">خوارزمية الحل:</label>
+        <select id="algo-select" class="select-input">
+          <option value="naive">1. الوضع الساذج (Naive - يسبب الجمود)</option>
+          <option value="asymmetric">2. كسر التماثل (Asymmetric)</option>
+          <option value="arbitrator">3. تحديد السعة (Arbitrator Max N-1)</option>
+          <option value="monitor">4. الحجز الذري (Monitor / Atomic)</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <label for="count-slider" id="lbl-count">عدد الحكماء:</label>
+        <input type="range" id="count-slider" min="3" max="8" value="5" />
+        <span id="count-value" class="badge-val">5</span>
+      </div>
+
+      <div class="control-group">
+        <label for="speed-slider" id="lbl-speed">السرعة:</label>
+        <input type="range" id="speed-slider" min="0.5" max="4" step="0.5" value="1" />
+        <span id="speed-value" class="badge-val">1x</span>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btn-start" class="btn btn-primary" type="button">▶ تشغيل</button>
+        <button id="btn-pause" class="btn btn-secondary" type="button" disabled>⏸ إيقاف مؤقت</button>
+        <button id="btn-step" class="btn btn-secondary" type="button">⏭ خطوة بخطوة</button>
+        <button id="btn-deadlock" class="btn btn-danger" type="button">⚡ افتعال الجمود</button>
+        <button id="btn-reset" class="btn btn-outline" type="button">↺ إعادة ضبط</button>
+      </div>
+    </section>
+
+    <!-- Status Banner & Algorithm Description -->
+    <div id="status-banner" class="status-banner status-normal">
+      <span id="status-text">النظام جاهز. اضغط "تشغيل" أو انقر على أي حكيم لتحويله إلى حالة الجوع.</span>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main class="main-grid">
+      <!-- Primary Column: Simulation Stage & Legend -->
+      <div class="stage-column">
+        <section class="card stage-card">
+          <div class="algo-info-box">
+            <strong id="algo-title">الوضع الساذج (Naive Approach):</strong>
+            <span id="algo-desc">يلتقط كل حكيم الملعقة التي على يمينه أولاً ثم ينتظر اليسرى، مما يؤدي إلى الجمود التام عند تزامن الجوع.</span>
+          </div>
+
+          <div class="svg-wrapper">
+            <svg id="table-svg" viewBox="0 0 600 520" aria-label="Dining Philosophers Table"></svg>
+          </div>
+
+          <p id="stage-hint" class="hint-text">💡 تلميح: يمكنك النقر مباشرة على أي حكيم في حالة "التفكير" لجعله جائعاً فوراً.</p>
+        </section>
+
+        <!-- OS Concepts Mapping & Legend Card -->
+        <section class="card legend-card">
+          <h2 id="lbl-legend-title">دلالات الألوان وربطها بنظم التشغيل</h2>
+          <div class="legend-grid">
+            <div class="legend-item"><span class="dot dot-thinking"></span><span id="leg-thinking">يفكر (Thinking): تنفيذ مستقل</span></div>
+            <div class="legend-item"><span class="dot dot-hungry"></span><span id="leg-hungry">جائع (Hungry): ينتظر الموارد</span></div>
+            <div class="legend-item"><span class="dot dot-eating"></span><span id="leg-eating">يأكل (Eating): حجز الموارد (Critical Section)</span></div>
+            <div class="legend-item"><span class="dot dot-deadlocked"></span><span id="leg-deadlocked">جمود (Deadlock): انتظار دائري مغلق</span></div>
+          </div>
+          <div class="os-mapping" id="os-mapping-text">
+            <strong>التمثيل في النظام:</strong> الحكيم = عملية (Process) &nbsp;|&nbsp; الملعقة = مورد مشترك (Mutex / Resource)
+          </div>
+        </section>
+      </div>
+
+      <!-- Telemetry Column: Starvation Metrics, Live Code & Event Log -->
+      <div class="telemetry-column">
+        <!-- Fairness & Starvation Tracker -->
+        <section class="card">
+          <div class="card-header">
+            <h2 id="lbl-metrics-title">مقياس العدالة والمجاعة (Starvation Tracker)</h2>
+          </div>
+          <div class="table-responsive">
+            <table class="metrics-table">
+              <thead>
+                <tr>
+                  <th id="th-phil">الحكيم</th>
+                  <th id="th-state">الحالة</th>
+                  <th id="th-spoons">الملاعق</th>
+                  <th id="th-meals">الوجبات</th>
+                  <th id="th-wait">الانتظار</th>
+                </tr>
+              </thead>
+              <tbody id="metrics-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Live Pseudocode Synchronization -->
+        <section class="card">
+          <div class="card-header">
+            <h2 id="lbl-code-title">مزامنة الكود البرمجي (Live Pseudocode)</h2>
+          </div>
+          <pre id="pseudocode-box" class="code-box" dir="ltr"></pre>
+        </section>
+
+        <!-- Live Event Log -->
+        <section class="card">
+          <div class="card-header">
+            <h2 id="lbl-log-title">سجل الأحداث الحي (Event Log)</h2>
+            <button id="btn-clear-log" class="btn btn-xs btn-outline" type="button">مسح</button>
+          </div>
+          <div id="event-log" class="event-log"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
