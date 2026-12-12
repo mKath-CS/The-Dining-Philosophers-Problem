@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img">
+  <defs>
+    <linearGradient id="dino-skin" x1="0" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#93e0df"/>
+      <stop offset=".55" stop-color="#5db9d0"/>
+      <stop offset="1" stop-color="#397fa8"/>
+    </linearGradient>
+    <linearGradient id="dino-shadow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#316987"/>
+      <stop offset="1" stop-color="#234c70"/>
+    </linearGradient>
+    <linearGradient id="dino-hat" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#bd8250"/>
+      <stop offset=".55" stop-color="#97603c"/>
+      <stop offset="1" stop-color="#68402f"/>
+    </linearGradient>
+    <linearGradient id="dino-brim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#563d32"/>
+      <stop offset="1" stop-color="#292328"/>
+    </linearGradient>
+    <style>
+      .dino { animation: settle 3.4s ease-in-out infinite; transform-origin: 50% 75%; }
+      .dino-tail { transform-box: fill-box; transform-origin: 85% 65%; animation: tail-swing 2.8s ease-in-out infinite; }
+      .dino-arm { transform-box: fill-box; transform-origin: 50% 0; animation: arm-sway 2.4s ease-in-out infinite; }
+      .dino-spots { animation: spot-glow 3.4s ease-in-out infinite; }
+      .fedora { transform-box: fill-box; transform-origin: 50% 100%; animation: hat-nod 4s ease-in-out infinite; }
+      @keyframes settle { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+      @keyframes tail-swing { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+      @keyframes arm-sway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+      @keyframes spot-glow { 0%,100% { opacity: .9; } 50% { opacity: .65; } }
+      @keyframes hat-nod { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-1.5deg); } }
+      @media (prefers-reduced-motion: reduce) { *,*::before,*::after { animation: none !important; } }
+    </style>
+  </defs>
+  <ellipse cx="116" cy="163" rx="80" ry="9" fill="#020912" opacity=".48"/>
+  <g class="dino">
+    <path class="dino-tail" d="M84 91 C68 99 49 106 34 101 C21 97 18 87 25 75 C33 61 32 52 22 38 C40 45 47 60 40 74 C35 85 36 93 47 95 C59 97 71 87 86 78 Z" fill="url(#dino-skin)" stroke="#397f9d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M87 96 C93 110 88 124 80 137 L76 151 Q74 157 82 159 L95 159 Q100 157 95 153 L88 148 L102 129 Q109 114 101 99 Z" fill="url(#dino-shadow)" stroke="#2d6281" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M101 96 C110 109 111 121 106 135 L104 151 Q104 157 112 159 L126 159 Q131 157 125 153 L117 148 L126 130 Q132 113 119 98 Z" fill="url(#dino-skin)" stroke="#397f9d" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M79 157 Q86 154 94 157 L99 161 Q99 164 94 164 L77 163 Q73 161 79 157 Z M108 157 Q117 154 125 157 L131 161 Q131 164 125 164 L106 163 Q102 161 108 157 Z" fill="#d1e8d3" stroke="#47677a" stroke-width="1.5"/>
+    <path d="M67 91 C83 79 105 74 124 77 C137 79 144 84 150 79 L153 50 C154 36 162 29 175 29 L190 32 C200 34 205 41 205 47 C199 53 190 54 180 49 C174 47 170 53 169 65 C168 83 162 94 151 98 C134 104 115 97 99 101 C86 104 75 101 67 91 Z" fill="url(#dino-skin)" stroke="#397f9d" stroke-width="2.2" stroke-linejoin="round"/>
+    <path d="M83 92 C99 85 120 84 139 90 C127 99 105 100 88 98 Z" fill="#c3d993" opacity=".9"/>
+    <g class="dino-spots" fill="#8dc96e" stroke="#64a968" stroke-width=".8">
+      <ellipse cx="79" cy="86" rx="5" ry="3.2"/><ellipse cx="94" cy="80" rx="5" ry="3"/>
+      <ellipse cx="109" cy="78" rx="4.5" ry="3.2"/><ellipse cx="124" cy="80" rx="4.5" ry="3"/>
+      <ellipse cx="138" cy="84" rx="4" ry="3"/><ellipse cx="151" cy="71" rx="3.5" ry="2.6"/>
+      <ellipse cx="154" cy="58" rx="3.2" ry="2.4"/><ellipse cx="70" cy="92" rx="3.2" ry="2.4"/>
+      <circle cx="87" cy="96" r="2"/><circle cx="102" cy="93" r="2"/><circle cx="118" cy="94" r="2"/>
+    </g>
+    <path class="dino-arm" d="M147 76 C141 86 142 95 149 101 L148 114 Q150 120 154 115 L157 101 Q158 95 154 89 L160 79 Z" fill="url(#dino-skin)" stroke="#397f9d" stroke-width="1.8" stroke-linejoin="round"/>
+    <path class="dino-arm" d="M156 77 C152 87 154 96 160 101 L160 113 Q162 118 166 113 L168 101 Q169 94 165 88 L169 78 Z" fill="#79c9d7" stroke="#397f9d" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M150 115 Q153 117 156 114 M161 113 Q164 116 167 112" fill="none" stroke="#d5e7cf" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M174 32 C180 29 190 31 196 36 L201 44 C197 50 188 51 180 47 L173 45 Z" fill="#142431" stroke="#436b7d" stroke-width="1.2"/>
+    <path d="M172 32 Q180 28 188 31" fill="none" stroke="#a9dfe0" stroke-width="1" opacity=".55"/>
+    <g class="fedora">
+      <path d="M158 27 C170 20 195 20 210 26 C216 29 211 33 200 32 C184 29 169 31 157 30 Q153 29 158 27 Z" fill="url(#dino-brim)" stroke="#281e1b" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M165 26 C166 17 168 9 174 7 C178 6 181 12 184 12 C188 12 190 6 194 8 C199 11 201 19 202 27 Q183 24 165 28 Z" fill="url(#dino-hat)" stroke="#33241f" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M168 21 Q184 17 199 21 L200 25 Q183 22 166 26 Z" fill="#2d2323" stroke="#e5b979" stroke-width="1"/>
+      <path d="M171 12 Q177 10 181 15 M188 15 Q193 10 197 14" fill="none" stroke="#e3b378" stroke-width="1.1" stroke-linecap="round" opacity=".8"/>
+      <path d="M161 29 Q185 26 210 30" fill="none" stroke="#d6a261" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="196" cy="22" r="1.8" fill="#e8c27c"/>
+    </g>
+  </g>
+</svg>

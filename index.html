@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#071425" />
   <meta name="description" content="مختبر تفاعلي لاستكشاف مشكلة عشاء الفلاسفة والتزامن والجمود في نظم التشغيل." />
   <title>مختبر الحكماء | The Dining Philosophers Lab</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -114,10 +115,10 @@
         <section class="legend-panel" aria-labelledby="lbl-legend-title">
           <div class="panel-heading"><span class="section-index" aria-hidden="true">03</span><div><p id="legend-kicker" class="eyebrow">مفتاح المشهد</p><h2 id="lbl-legend-title">حالات التنفيذ</h2></div></div>
           <div class="legend-grid">
-            <div class="legend-item"><span class="legend-symbol symbol-thinking" aria-hidden="true"><i></i></span><span><strong id="legend-thinking-name">يفكر</strong><small id="leg-thinking">تنفيذ مستقل · لا يحجز مورداً</small></span></div>
-            <div class="legend-item"><span class="legend-symbol symbol-hungry" aria-hidden="true"><i></i></span><span><strong id="legend-hungry-name">جائع</strong><small id="leg-hungry">ينتظر الحصول على الموارد</small></span></div>
-            <div class="legend-item"><span class="legend-symbol symbol-eating" aria-hidden="true"><i></i></span><span><strong id="legend-eating-name">يأكل</strong><small id="leg-eating">يحجز الموردين · Critical Section</small></span></div>
-            <div class="legend-item"><span class="legend-symbol symbol-deadlocked" aria-hidden="true"><i></i></span><span><strong id="legend-deadlocked-name">جمود</strong><small id="leg-deadlocked">انتظار دائري مغلق · Deadlock</small></span></div>
+            <div class="legend-item"><span class="legend-symbol symbol-thinking" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9.2 18.6c-2.5-.8-4.1-3-4.1-5.5 0-3.2 2.5-5.8 5.8-5.8.7-1.3 2-2.1 3.6-2.1 2.3 0 4.1 1.8 4.1 4.1 1.4.8 2.2 2.2 2.2 3.8 0 2.4-1.9 4.3-4.3 4.3h-7.3Z"/><path d="M11 8.4c-1.1 1-1.1 2.2 0 3.1m4.1-4.3c-1.1 1.1-1.1 2.3 0 3.3m-5.1 2.1c1.1-.8 2.2-.8 3.2 0"/><path d="M9.5 20.5h6m-5 2h4"/></svg></span><span><strong id="legend-thinking-name">يفكر</strong><small id="leg-thinking">تنفيذ مستقل · لا يحجز مورداً</small></span></div>
+            <div class="legend-item"><span class="legend-symbol symbol-hungry" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="13" cy="14" r="6.2"/><circle cx="13" cy="14" r="3.9"/><path d="M3.5 5v5m-2-5v3m4-3v3m-2 2v9m15-14c-1.3 2.5-1.8 4.5-1.7 6h2.4v8"/></svg></span><span><strong id="legend-hungry-name">جائع</strong><small id="leg-hungry">ينتظر الحصول على الموارد</small></span></div>
+            <div class="legend-item"><span class="legend-symbol symbol-eating" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13.5h14.5c-.5 4-3.1 6.2-7.2 6.2S4.6 17.5 4 13.5Z"/><path d="M3 12.5h16m-11-4.2c-1-1 .2-1.8.2-2.8m4 2.8c-1-1 .2-1.8.2-2.8m7.2-2.3-5.3 7.2m5.3-7.2-.1 3.2"/></svg></span><span><strong id="legend-eating-name">يأكل</strong><small id="leg-eating">يحجز الموردين · Critical Section</small></span></div>
+            <div class="legend-item"><span class="legend-symbol symbol-deadlocked" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.4 8.2A7.7 7.7 0 0 0 5.7 7L4 9m0 0V5.6M4 9h3.5m-1.9 6.8a7.7 7.7 0 0 0 12.7 1.2l1.7-2m0 0v3.4m0-3.4h-3.5"/><rect x="8.2" y="9.8" width="7.6" height="6.4" rx="1.3"/><path d="M10 9.8V8.5a2 2 0 0 1 4 0v1.3"/></svg></span><span><strong id="legend-deadlocked-name">جمود</strong><small id="leg-deadlocked">انتظار دائري مغلق · Deadlock</small></span></div>
           </div>
           <div class="os-mapping" id="os-mapping-text"><span class="mapping-label">في نظام التشغيل</span><span>الفيلسوف <b>عملية (Process)</b> <i>·</i> الملعقة <b>مورد مشترك (Mutex)</b></span></div>
         </section>
@@ -147,6 +148,16 @@
       </aside>
     </main>
     <footer class="site-footer"><span id="footer-caption">مختبر عشاء الفلاسفة</span><span id="footer-note">دراسة تفاعلية لمشكلة التزامن · نظم التشغيل</span><span class="footer-orbit" aria-hidden="true">◉</span></footer>
+    <div id="lab-companion" class="lab-companion" data-mood="ready">
+      <div id="companion-panel" class="companion-panel" hidden>
+        <p id="companion-title" class="eyebrow">رفيق المختبر</p>
+        <p id="companion-message" aria-live="polite">أنا أراقب حركة الموارد. شغّل المحاكاة أو اختر فيلسوفًا لتبدأ.</p>
+      </div>
+      <button id="companion-toggle" class="companion-toggle" type="button" aria-controls="companion-panel" aria-expanded="false" aria-label="افتح رفيق المختبر">
+        <img class="companion-image" src="dino-mascot.svg" alt="" draggable="false" />
+        <span class="companion-prompt" aria-hidden="true">?</span>
+      </button>
+    </div>
   </div>
 
   <script src="script.js"></script>

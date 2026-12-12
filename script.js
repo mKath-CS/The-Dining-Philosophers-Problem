@@ -7,6 +7,14 @@
       dir: "rtl",
       langBtn: "English",
       langButtonAria: "التبديل إلى الإنجليزية",
+      companionLabel: "افتح رفيق المختبر",
+      companionTitle: "رفيق المختبر",
+      companionTips: {
+        ready: "أنا أراقب حركة الموارد. شغّل المحاكاة أو اختر فيلسوفًا لتبدأ.",
+        running: "تابع الملاعق حول الطاولة: كل واحدة مورد مشترك لا يستخدمه إلا فيلسوف واحد في اللحظة نفسها.",
+        paused: "المحاكاة متوقفة مؤقتًا. استخدم «خطوة بخطوة» لتتبع طلب الموارد التالي.",
+        deadlock: "الجمود حلقة انتظار: كل فيلسوف يحتفظ بملعقة وينتظر الملعقة الأخرى. جرّب خوارزمية تكسر الحلقة."
+      },
       welcomeKicker: "مختبر التزامن",
       welcomeTitle: "خمسة فلاسفة.<br><em>موارد مشتركة.</em><br>هل ينتظر النظام إلى الأبد؟",
       welcomeDescription: "على طاولة واحدة، لكل مفكر جاران وملعقتان فقط. راقب كيف تتحول محاولة التعاون إلى انتظار دائري، واكتشف كيف تكسر الخوارزميات الحلقة.",
@@ -125,6 +133,14 @@
       dir: "ltr",
       langBtn: "عربي",
       langButtonAria: "Switch to Arabic",
+      companionLabel: "Open the lab companion",
+      companionTitle: "LAB COMPANION",
+      companionTips: {
+        ready: "I’m watching the shared resources. Start the simulation or select a philosopher to begin.",
+        running: "Follow the spoons: each is a shared resource that only one philosopher can hold at a time.",
+        paused: "The simulation is paused. Use Step to follow the next resource request.",
+        deadlock: "Deadlock is a waiting cycle: each philosopher holds one spoon and waits for another. Try an algorithm that breaks the cycle."
+      },
       welcomeKicker: "CONCURRENCY LAB",
       welcomeTitle: "Five philosophers.<br><em>Shared resources.</em><br>Will the system wait forever?",
       welcomeDescription: "At one table, each thinker has two neighbors and only two spoons. Watch cooperation turn into circular waiting, then see how algorithms break the loop.",
@@ -277,9 +293,17 @@
     ]
   };
 
+  function loadSavedLanguage() {
+    try {
+      return localStorage.getItem("dining-philosophers-language") === "en" ? "en" : "ar";
+    } catch (error) {
+      return "ar";
+    }
+  }
+
   // Central simulation state
   const state = {
-    lang: "ar",
+    lang: loadSavedLanguage(),
     count: 5,
     algorithm: "naive",
     speed: 1,
@@ -298,6 +322,10 @@
   const dom = {
     welcomeScreen: document.getElementById("welcome-screen"),
     welcomeSkip: document.getElementById("welcome-skip"),
+    companion: document.getElementById("lab-companion"),
+    companionToggle: document.getElementById("companion-toggle"),
+    companionPanel: document.getElementById("companion-panel"),
+    companionMessage: document.getElementById("companion-message"),
     langToggle: document.getElementById("lang-toggle"),
     algoSelect: document.getElementById("algo-select"),
     countSlider: document.getElementById("count-slider"),
@@ -637,6 +665,7 @@
     };
     gradient("tableFill", "radialGradient", { cx: "48%", cy: "42%", r: "72%" }, [["0%", "#163d55"], ["72%", "#0b263a"], ["100%", "#081a2b"]]);
     gradient("centerFill", "radialGradient", { cx: "38%", cy: "30%", r: "78%" }, [["0%", "#163b50"], ["100%", "#071827"]]);
+    gradient("maskFill", "radialGradient", { cx: "38%", cy: "26%", r: "78%" }, [["0%", "#35576b"], ["100%", "#081722"]]);
     gradient("spoonMetal", "linearGradient", { x1: "0", y1: "0", x2: "1", y2: "0" }, [["0%", "#5f9caf"], ["38%", "#d7f6fb"], ["100%", "#75b4c7"]]);
     [["softGlow", 2.1], ["tinyGlow", 1.5], ["cyanGlow", 4], ["goldGlow", 3.5], ["redGlow", 4.5]].forEach(([id, blur]) => {
       const filter = make("filter", { id, x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
@@ -678,15 +707,54 @@
     make("path", { d: `M ${cx - 4} ${cy - 15} Q ${cx - 8} ${cy - 20} ${cx - 3} ${cy - 23} M ${cx + 4} ${cy - 15} Q ${cx + 8} ${cy - 20} ${cx + 3} ${cy - 23}`, fill: "none", stroke: "#75cbdc", "stroke-width": "1.1", "stroke-linecap": "round", opacity: ".7" });
     const centerLabel = make("text", { id: "center-label", x: cx, y: cy + 27, class: "center-label", "text-anchor": "middle" });
 
-    // Keep the original simple philosopher markers around the table.
+    // Distinct, upright philosophers with featureless masks and individual hats.
+    const hats = [
+      {
+        crown: "M -13 -15 C -12 -24 -10 -34 -7 -36 C -3 -38 -2 -32 0 -32 C 2 -32 3 -38 7 -36 C 10 -34 12 -24 13 -15 Q 0 -12 -13 -15 Z",
+        brim: "M -13 -16 C -24 -18 -36 -17 -39 -13 C -42 -9 -28 -6 -15 -8 Q 0 -4 15 -8 C 28 -6 42 -9 39 -13 C 36 -17 24 -18 13 -16 Q 0 -12 -13 -16 Z",
+        band: "M -12 -20 Q 0 -16 12 -20",
+        fold: "M -9 -34 Q -6 -28 -3 -22 M 9 -34 Q 6 -28 3 -22",
+        brimLine: "M -33 -10 Q 0 -1 33 -10"
+      },
+      {
+        crown: "M -12 -15 C -11 -25 -9 -36 -6 -39 Q -2 -41 0 -34 Q 3 -41 7 -38 C 10 -34 12 -24 13 -15 Q 0 -12 -12 -15 Z",
+        brim: "M -12 -16 C -25 -19 -38 -17 -40 -13 C -42 -9 -28 -6 -15 -8 Q 0 -5 15 -8 C 28 -6 42 -9 40 -13 C 38 -17 25 -19 12 -16 Z",
+        band: "M -11 -21 Q 0 -17 11 -21",
+        fold: "M -8 -36 Q -5 -28 -2 -22 M 8 -35 Q 5 -28 2 -22",
+        brimLine: "M -35 -10 Q 0 -2 35 -10"
+      },
+      {
+        crown: "M -14 -15 Q -12 -25 -9 -34 Q -5 -39 -1 -33 Q 1 -31 4 -34 Q 8 -39 11 -34 Q 14 -25 14 -15 Q 0 -11 -14 -15 Z",
+        brim: "M -14 -16 C -24 -18 -35 -17 -38 -13 Q -41 -8 -26 -6 Q 0 -3 26 -6 Q 41 -8 38 -13 C 35 -17 24 -18 14 -16 Q 0 -12 -14 -16 Z",
+        band: "M -12 -20 Q -5 -17 0 -19 Q 6 -16 12 -20",
+        fold: "M -10 -32 Q -6 -26 -4 -21 M 10 -32 Q 6 -26 4 -21",
+        brimLine: "M -31 -9 Q 0 -1 31 -9"
+      },
+      {
+        crown: "M -13 -15 L -11 -31 Q -9 -37 -3 -36 Q 0 -34 2 -36 Q 9 -38 11 -31 L 14 -15 Q 0 -12 -13 -15 Z",
+        brim: "M -13 -16 C -24 -18 -37 -17 -39 -13 Q -42 -8 -28 -7 Q -15 -8 0 -4 Q 15 -8 28 -7 Q 42 -8 39 -13 C 37 -17 24 -18 13 -16 Z",
+        band: "M -11 -21 Q 0 -18 11 -21",
+        fold: "M -8 -33 Q -5 -27 -3 -22 M 9 -33 Q 5 -27 3 -22",
+        brimLine: "M -32 -10 Q -14 -6 0 -7 Q 14 -6 32 -10"
+      },
+      {
+        crown: "M -14 -15 C -13 -25 -12 -34 -8 -37 Q -3 -39 0 -33 Q 4 -39 9 -36 C 12 -32 13 -23 15 -15 Q 1 -12 -14 -15 Z",
+        brim: "M -14 -16 C -25 -18 -37 -17 -40 -13 Q -42 -8 -27 -6 Q 0 -3 27 -6 Q 42 -8 40 -13 C 37 -17 25 -18 14 -16 Z",
+        band: "M -12 -20 Q 0 -17 12 -20",
+        fold: "M -10 -34 Q -6 -27 -3 -21 M 10 -33 Q 6 -27 3 -21",
+        brimLine: "M -34 -9 Q 0 -1 34 -9"
+      }
+    ];
+
     for (let i = 0; i < N; i++) {
       const angle = (2 * Math.PI * i) / N - Math.PI / 2;
       const px = cx + 208 * Math.cos(angle);
       const py = cy + 208 * Math.sin(angle);
-
+      const variant = i % hats.length;
+      const hat = hats[variant];
       const node = make("g", {
         id: `phil-node-${i}`,
-        class: "philosopher-node phil-thinking",
+        class: `philosopher-node phil-thinking identity-${variant}`,
         transform: `translate(${px.toFixed(1)}, ${py.toFixed(1)})`,
         role: "button",
         tabindex: "0",
@@ -694,11 +762,26 @@
       });
       const title = make("title", {}, node);
       title.setAttribute("id", `phil-title-${i}`);
-      make("circle", { r: 32, class: "phil-ring" }, node);
-      make("text", { id: `phil-label-${i}`, y: -4, class: "phil-label" }, node);
-      make("text", { id: `phil-state-${i}`, y: 13, class: "phil-state" }, node);
-      make("rect", { x: -22, y: 21, width: 44, height: 4, rx: 2, class: "phil-progress-track" }, node);
-      make("rect", { id: `phil-prog-${i}`, x: -22, y: 21, width: 0, height: 4, rx: 2, class: "phil-progress" }, node);
+      make("circle", { r: 43, class: "phil-ring" }, node);
+
+      const character = make("g", { class: `character identity-${variant}` }, node);
+      make("path", { d: "M -20 20 Q -19 7 -11 3 L -8 -3 Q 0 -8 8 -3 L 11 3 Q 19 7 20 20 Q 0 26 -20 20 Z", class: "character-cloak" }, character);
+      make("path", { d: "M -12 3 Q 0 11 12 3 L 8 11 Q 0 16 -8 11 Z", class: "character-collar" }, character);
+      make("path", { d: "M -14 -8 Q -16 -23 -10 -27 Q 0 -33 10 -27 Q 16 -22 14 -8 L 10 1 Q 0 7 -10 1 Z", class: "character-hood" }, character);
+      make("ellipse", { cx: 0, cy: -12, rx: 8.5, ry: 10.5, class: "character-mask" }, character);
+      make("path", { d: "M -6 -18 Q 0 -22 6 -18", class: "mask-glint" }, character);
+      make("path", { d: hat.brim, class: "hat-brim" }, character);
+      make("path", { d: hat.brimLine, class: "hat-brim-line" }, character);
+      make("path", { d: hat.crown, class: "hat-crown" }, character);
+      make("path", { d: hat.fold, class: "hat-fold" }, character);
+      make("path", { d: hat.band, class: "hat-band" }, character);
+      make("circle", { cx: variant % 2 === 0 ? 10 : -10, cy: -20, r: 1.8, class: "hat-jewel" }, character);
+      make("path", { d: "M -8 14 Q 0 18 8 14", class: "robe-stitch" }, character);
+
+      make("text", { id: `phil-label-${i}`, y: 29, class: "phil-label" }, node);
+      make("text", { id: `phil-state-${i}`, y: 39, class: "phil-state" }, node);
+      make("rect", { x: -22, y: 43, width: 44, height: 3.5, rx: 1.75, class: "phil-progress-track" }, node);
+      make("rect", { id: `phil-prog-${i}`, x: -22, y: 43, width: 0, height: 3.5, rx: 1.75, class: "phil-progress" }, node);
 
       const activate = () => {
         const philosopher = state.philosophers[i];
@@ -746,7 +829,7 @@
       const titleEl = document.getElementById(`phil-title-${i}`);
       if (!node) return;
 
-      node.setAttribute("class", `philosopher-node phil-${p.state.toLowerCase()}${p.successPulse ? " phil-success" : ""}`);
+      node.setAttribute("class", `philosopher-node phil-${p.state.toLowerCase()} identity-${i % 5}${p.successPulse ? " phil-success" : ""}`);
       node.setAttribute("aria-label", `${t.sagePrefix} ${i + 1}: ${t.states[p.state]}. ${p.state === "THINKING" ? t.philosopherAction : t.philosopherUnavailable}`);
       node.setAttribute("aria-disabled", String(p.state !== "THINKING" || state.isDeadlocked));
       labelEl.textContent = `${t.sagePrefix} ${i + 1}`;
@@ -852,6 +935,8 @@
     dom.statusText.textContent = text;
     document.getElementById("status-tag").textContent = t.statusTags[state.statusMode];
     document.getElementById("control-readout-text").textContent = t.controlReadouts[state.statusMode];
+    dom.companion.dataset.mood = state.statusMode;
+    dom.companionMessage.textContent = t.companionTips[state.statusMode];
   }
 
   function updateControlButtons() {
@@ -921,6 +1006,8 @@
     dom.pseudocodeBox.setAttribute("aria-label", t.pseudocodeLabel);
     dom.langToggle.textContent = t.langBtn;
     dom.langToggle.setAttribute("aria-label", t.langButtonAria);
+    setText("companion-title", t.companionTitle);
+    dom.companionToggle.setAttribute("aria-label", t.companionLabel);
     document.getElementById("app-title").textContent = t.appTitle;
     document.getElementById("app-subtitle").textContent = t.appSubtitle;
     document.getElementById("lbl-algo").textContent = t.lblAlgo;
@@ -963,8 +1050,29 @@
   }
 
   // Bind UI event listeners
+  dom.companionToggle.addEventListener("click", () => {
+    const isOpen = dom.companionToggle.getAttribute("aria-expanded") === "true";
+    dom.companionToggle.setAttribute("aria-expanded", String(!isOpen));
+    dom.companionPanel.hidden = isOpen;
+    dom.companion.classList.toggle("is-open", !isOpen);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !dom.companionPanel.hidden) {
+      dom.companionPanel.hidden = true;
+      dom.companion.classList.remove("is-open");
+      dom.companionToggle.setAttribute("aria-expanded", "false");
+      dom.companionToggle.focus();
+    }
+  });
+
   dom.langToggle.addEventListener("click", () => {
     state.lang = state.lang === "ar" ? "en" : "ar";
+    try {
+      localStorage.setItem("dining-philosophers-language", state.lang);
+    } catch (error) {
+      // The current session still switches language when storage is unavailable.
+    }
     applyLanguage();
   });
 
