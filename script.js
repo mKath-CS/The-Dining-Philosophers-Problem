@@ -6,40 +6,84 @@
     ar: {
       dir: "rtl",
       langBtn: "English",
-      appTitle: "مختبر الحكماء وملاعق الأرز",
-      appSubtitle: "محاكاة تفاعلية لمشكلة التزامن والجمود في نظم التشغيل (Dining Philosophers)",
-      lblAlgo: "خوارزمية الحل:",
-      lblCount: "عدد الحكماء:",
-      lblSpeed: "السرعة:",
-      btnStart: "▶ تشغيل",
-      btnPause: "⏸ إيقاف مؤقت",
-      btnStep: "⏭ خطوة بخطوة",
-      btnDeadlock: "⚡ افتعال الجمود",
-      btnReset: "↺ إعادة ضبط",
-      btnClearLog: "مسح",
-      stageHint: "💡 تلميح: يمكنك النقر مباشرة على أي حكيم في حالة \"التفكير\" لجعله جائعاً فوراً.",
-      lblLegendTitle: "دلالات الألوان وربطها بنظم التشغيل",
-      legThinking: "يفكر (Thinking): تنفيذ مستقل",
-      legHungry: "جائع (Hungry): ينتظر الموارد",
-      legEating: "يأكل (Eating): حجز الموارد (Critical Section)",
-      legDeadlocked: "جمود (Deadlock): انتظار دائري مغلق",
-      osMapping: "<strong>التمثيل في النظام:</strong> الحكيم = عملية (Process) &nbsp;|&nbsp; الملعقة = مورد مشترك (Mutex / Resource)",
-      lblMetricsTitle: "مقياس العدالة والمجاعة (Starvation Tracker)",
-      thPhil: "الحكيم",
+      langButtonAria: "التبديل إلى الإنجليزية",
+      welcomeKicker: "مختبر التزامن",
+      welcomeTitle: "خمسة فلاسفة.<br><em>موارد مشتركة.</em><br>هل ينتظر النظام إلى الأبد؟",
+      welcomeDescription: "على طاولة واحدة، لكل مفكر جاران وملعقتان فقط. راقب كيف تتحول محاولة التعاون إلى انتظار دائري، واكتشف كيف تكسر الخوارزميات الحلقة.",
+      welcomeEntering: "جارٍ تهيئة المختبر",
+      welcomeSkip: "تخطّي المقدمة",
+      brandOverline: "مختبر التزامن",
+      liveLabel: "محاكاة حية",
+      appTitle: "عشاء الفلاسفة",
+      appSubtitle: "مختبر تفاعلي لمشكلة التزامن والجمود في نظم التشغيل",
+      controlsKicker: "لوحة التجربة",
+      controlsTitle: "اضبط شروط الطاولة",
+      controlReadout: "النظام مستعد للاستكشاف",
+      controlReadouts: { ready: "النظام مستعد للاستكشاف", running: "تُراقب حركة الموارد الآن", paused: "المحاكاة متوقفة مؤقتاً", deadlock: "رُصد انتظار دائري مغلق" },
+      ariaControls: "عناصر التحكم في المحاكاة",
+      ariaTelemetry: "مؤشرات المحاكاة",
+      ariaBrand: "مختبر عشاء الفلاسفة",
+      lblAlgo: "خوارزمية الحل",
+      lblCount: "الفلاسفة",
+      lblSpeed: "سرعة الزمن",
+      countAria: "عدد الفلاسفة",
+      speedAria: "سرعة المحاكاة",
+      btnStart: "تشغيل",
+      btnPause: "إيقاف مؤقت",
+      btnStep: "خطوة بخطوة",
+      btnDeadlock: "افتعال الجمود",
+      btnReset: "إعادة ضبط",
+      btnClearLog: "مسح السجل",
+      stageKicker: "منظور علوي · موارد مشتركة",
+      stageTitle: "الطاولة الدائرية",
+      stageLive: "مباشر",
+      svgLabel: "مشهد تفاعلي لطاولة الفلاسفة",
+      stageHint: "انقر على أي فيلسوف يفكر ليطلب الملاعق، أو استخدم مفتاح الإدخال.",
+      centerLabel: "مجمع الموارد",
+      philosopherAction: "اضغط لتحويله إلى جائع.",
+      philosopherUnavailable: "حالته لا تقبل التغيير الآن.",
+      spoonFree: (number) => `الملعقة ${number} متاحة على الطاولة`,
+      spoonHeld: (number, philosopher) => `الملعقة ${number} يحملها الفيلسوف ${philosopher}`,
+      resourceNote: (count) => `${count} عمليات · ${count} موارد`,
+      legendKicker: "مفتاح المشهد",
+      lblLegendTitle: "حالات التنفيذ",
+      legendThinkingName: "يفكر",
+      legendHungryName: "جائع",
+      legendEatingName: "يأكل",
+      legendDeadlockedName: "جمود",
+      legThinking: "تنفيذ مستقل · لا يحجز مورداً",
+      legHungry: "ينتظر الحصول على الموارد",
+      legEating: "يحجز الموردين · Critical Section",
+      legDeadlocked: "انتظار دائري مغلق · Deadlock",
+      osMapping: "<span class=\"mapping-label\">في نظام التشغيل</span><span>الفيلسوف <b>عملية (Process)</b> <i>·</i> الملعقة <b>مورد مشترك (Mutex)</b></span>",
+      metricsKicker: "إنصاف الموارد",
+      metricsLive: "حي",
+      metricsFootnote: "تتبع زمن انتظار كل عملية لاكتشاف خطر Starvation.",
+      lblMetricsTitle: "مؤشرات الانتظار",
+      thPhil: "الفيلسوف",
       thState: "الحالة",
       thSpoons: "الملاعق",
-      thMeals: "الوجبات",
-      thWait: "الانتظار",
-      lblCodeTitle: "مزامنة الكود البرمجي (Live Pseudocode)",
-      lblLogTitle: "سجل الأحداث الحي (Event Log)",
-      sagePrefix: "حكيم",
+      thMeals: "وجبات",
+      thWait: "انتظار",
+      codeKicker: "منطق التنفيذ",
+      codeLanguage: "شيفرة كاذبة",
+      pseudocodeLabel: "الشيفرة التوضيحية للخوارزمية المختارة",
+      lblCodeTitle: "شيفرة توضيحية حية",
+      logKicker: "أثر زمني",
+      lblLogTitle: "سجل الأحداث",
+      footerCaption: "مختبر عشاء الفلاسفة",
+      footerNote: "دراسة تفاعلية لمشكلة التزامن · نظم التشغيل",
+      sceneCoordinate: "مختبر التزامن",
+      speedUnit: "×",
+      sagePrefix: "فيلسوف",
+      statusTags: { ready: "مستعد", running: "يعمل", paused: "متوقف", deadlock: "جمود" },
       states: {
         THINKING: "يفكر",
         HUNGRY: "جائع",
         EATING: "يأكل",
         DEADLOCKED: "جمود تام"
       },
-      statusReady: "النظام جاهز. اضغط \"تشغيل\" أو انقر على أي حكيم لتحويله إلى حالة الجوع.",
+      statusReady: "النظام جاهز. اضغط تشغيل أو انقر على فيلسوف ليبدأ طلب الموارد.",
       statusRunning: "المحاكاة قيد التشغيل...",
       statusPaused: "تم إيقاف المحاكاة مؤقتاً. استخدم \"خطوة بخطوة\" للتتبع الدقيق.",
       statusDeadlock: "🚨 وقع الجمود التام (DEADLOCK)! كل حكيم يمسك ملعقة واحدة وينتظر الأخرى إلى الأبد.",
@@ -67,12 +111,12 @@
         }
       },
       logs: {
-        hungry: (id) => `الحكيم ${id + 1} شعر بالجوع وينتظر الملاعق.`,
-        pickRight: (id, s) => `الحكيم ${id + 1} التقط الملعقة اليمنى (#${s + 1}).`,
-        pickLeft: (id, s) => `الحكيم ${id + 1} التقط الملعقة اليسرى (#${s + 1}).`,
-        pickBoth: (id, r, l) => `الحكيم ${id + 1} حجز الملعقتين (#${r + 1} و #${l + 1}) ذرياً وبدأ الأكل.`,
-        eat: (id) => `الحكيم ${id + 1} بدأ تناول الأرز 🍚.`,
-        finish: (id) => `الحكيم ${id + 1} أنهى وجبته وأعاد الملاعق للطاولة.`,
+        hungry: (id) => `الفيلسوف ${id + 1} جاع وبدأ طلب الملاعق.`,
+        pickRight: (id, s) => `الفيلسوف ${id + 1} التقط الملعقة اليمنى (#${s + 1}).`,
+        pickLeft: (id, s) => `الفيلسوف ${id + 1} التقط الملعقة اليسرى (#${s + 1}).`,
+        pickBoth: (id, r, l) => `الفيلسوف ${id + 1} حجز الملعقتين (#${r + 1} و #${l + 1}) ذرياً وبدأ الأكل.`,
+        eat: (id) => `الفيلسوف ${id + 1} بدأ تناول الأرز.`,
+        finish: (id) => `الفيلسوف ${id + 1} أنهى وجبته وأعاد الملاعق للطاولة.`,
         deadlock: "🚨 توقف النظام: جميع الحكماء في حالة جمود تام (Deadlock)!",
         forceDeadlock: "⚡ تم افتعال الجمود: جميع الحكماء جائعون وأمسك كلٌّ منهم بملعقته اليمنى!"
       }
@@ -80,33 +124,77 @@
     en: {
       dir: "ltr",
       langBtn: "عربي",
-      appTitle: "Spoons & Sages Lab",
-      appSubtitle: "Interactive Dining Philosophers Concurrency & Deadlock Simulator",
-      lblAlgo: "Algorithm:",
-      lblCount: "Sages:",
-      lblSpeed: "Speed:",
-      btnStart: "▶ Start",
-      btnPause: "⏸ Pause",
-      btnStep: "⏭ Step",
-      btnDeadlock: "⚡ Force Deadlock",
-      btnReset: "↺ Reset",
-      btnClearLog: "Clear",
-      stageHint: "💡 Tip: Click directly on any Thinking sage to make them Hungry immediately.",
-      lblLegendTitle: "State Legend & OS Mapping",
-      legThinking: "Thinking: Independent execution",
-      legHungry: "Hungry: Waiting for resources",
-      legEating: "Eating: Holding resources (Critical Section)",
-      legDeadlocked: "Deadlocked: Circular wait freeze",
-      osMapping: "<strong>OS Mapping:</strong> Sage = Process/Thread &nbsp;|&nbsp; Spoon = Shared Resource (Mutex)",
-      lblMetricsTitle: "Fairness & Starvation Tracker",
-      thPhil: "Sage",
+      langButtonAria: "Switch to Arabic",
+      welcomeKicker: "CONCURRENCY LAB",
+      welcomeTitle: "Five philosophers.<br><em>Shared resources.</em><br>Will the system wait forever?",
+      welcomeDescription: "At one table, each thinker has two neighbors and only two spoons. Watch cooperation turn into circular waiting, then see how algorithms break the loop.",
+      welcomeEntering: "PREPARING THE LAB",
+      welcomeSkip: "Skip introduction",
+      brandOverline: "CONCURRENCY LAB",
+      liveLabel: "LIVE SIMULATION",
+      appTitle: "Dining Philosophers",
+      appSubtitle: "An interactive lab for concurrency and deadlock in operating systems",
+      controlsKicker: "EXPERIMENT CONTROLS",
+      controlsTitle: "Set the table conditions",
+      controlReadout: "Ready to explore",
+      controlReadouts: { ready: "Ready to explore", running: "Watching resources move", paused: "Simulation paused", deadlock: "Circular wait detected" },
+      ariaControls: "Simulation controls",
+      ariaTelemetry: "Simulation telemetry",
+      ariaBrand: "Dining Philosophers Lab",
+      lblAlgo: "Solution algorithm",
+      lblCount: "Philosophers",
+      lblSpeed: "Simulation speed",
+      countAria: "Number of philosophers",
+      speedAria: "Simulation speed",
+      btnStart: "Start",
+      btnPause: "Pause",
+      btnStep: "Step",
+      btnDeadlock: "Force deadlock",
+      btnReset: "Reset",
+      btnClearLog: "Clear log",
+      stageKicker: "TOP VIEW · SHARED RESOURCES",
+      stageTitle: "The round table",
+      stageLive: "LIVE",
+      svgLabel: "Interactive scene of the philosophers' table",
+      stageHint: "Select any thinking philosopher to request the spoons, or press Enter.",
+      centerLabel: "RESOURCE POOL",
+      philosopherAction: "Activate to become hungry.",
+      philosopherUnavailable: "This state cannot be changed now.",
+      spoonFree: (number) => `Spoon ${number} is available on the table`,
+      spoonHeld: (number, philosopher) => `Spoon ${number} is held by philosopher ${philosopher}`,
+      resourceNote: (count) => `${count} processes · ${count} resources`,
+      legendKicker: "SCENE KEY",
+      lblLegendTitle: "Execution states",
+      legendThinkingName: "Thinking",
+      legendHungryName: "Hungry",
+      legendEatingName: "Eating",
+      legendDeadlockedName: "Deadlocked",
+      legThinking: "Independent execution · no resource held",
+      legHungry: "Waiting to acquire resources",
+      legEating: "Resources held · Critical Section",
+      legDeadlocked: "Circular wait · Deadlock",
+      osMapping: "<span class=\"mapping-label\">OPERATING SYSTEM</span><span>Philosopher <b>Process</b> <i>·</i> Spoon <b>Shared resource (Mutex)</b></span>",
+      metricsKicker: "RESOURCE FAIRNESS",
+      metricsLive: "LIVE",
+      metricsFootnote: "Track each process's wait time to spot Starvation risk.",
+      lblMetricsTitle: "Wait metrics",
+      thPhil: "Philosopher",
       thState: "State",
       thSpoons: "Spoons",
       thMeals: "Meals",
       thWait: "Wait Time",
-      lblCodeTitle: "Live Pseudocode Sync",
-      lblLogTitle: "Live Event Log",
-      sagePrefix: "Sage",
+      codeKicker: "EXECUTION LOGIC",
+      codeLanguage: "PSEUDOCODE",
+      pseudocodeLabel: "Pseudocode for the selected algorithm",
+      lblCodeTitle: "Live pseudocode",
+      logKicker: "EVENT TRACE",
+      lblLogTitle: "Event log",
+      footerCaption: "Dining Philosophers Lab",
+      footerNote: "Interactive study of concurrency · Operating systems",
+      sceneCoordinate: "SYNC LAB",
+      speedUnit: "×",
+      sagePrefix: "Philosopher",
+      statusTags: { ready: "READY", running: "RUNNING", paused: "PAUSED", deadlock: "DEADLOCK" },
       states: {
         THINKING: "Thinking",
         HUNGRY: "Hungry",
@@ -197,15 +285,19 @@
     speed: 1,
     isRunning: false,
     isDeadlocked: false,
+    statusMode: "ready",
     tickCounter: 0,
     timerId: null,
     philosophers: [],
     spoons: [], // null if free, or the ID of the sage holding it
-    activeCodeLine: 0
+    activeCodeLine: 0,
+    eventEntries: []
   };
 
   // DOM element references
   const dom = {
+    welcomeScreen: document.getElementById("welcome-screen"),
+    welcomeSkip: document.getElementById("welcome-skip"),
     langToggle: document.getElementById("lang-toggle"),
     algoSelect: document.getElementById("algo-select"),
     countSlider: document.getElementById("count-slider"),
@@ -237,6 +329,7 @@
   function initSimulation() {
     stopLoop();
     state.isDeadlocked = false;
+    state.statusMode = "ready";
     state.tickCounter = 0;
     state.activeCodeLine = 0;
     state.spoons = Array(state.count).fill(null);
@@ -249,11 +342,13 @@
       hasLeft: false,
       meals: 0,
       waitSeconds: 0,
-      activeLine: 0
+      activeLine: 0,
+      successPulse: false
     }));
 
+    state.eventEntries = [];
     dom.eventLog.innerHTML = "";
-    setStatusBanner("normal", I18N[state.lang].statusReady);
+    setStatusBanner("normal", I18N[state.lang].statusReady, "ready");
     buildSVGScene();
     renderPseudocode();
     updateAllUI();
@@ -265,7 +360,7 @@
     if (state.isRunning) return;
     state.isRunning = true;
     updateControlButtons();
-    setStatusBanner("normal", I18N[state.lang].statusRunning);
+    setStatusBanner("normal", I18N[state.lang].statusRunning, "running");
     const intervalMs = Math.max(80, Math.round(300 / state.speed));
     state.timerId = setInterval(stepSimulation, intervalMs);
   }
@@ -287,15 +382,37 @@
   }
 
   // Append a new entry to the event log
-  function addLog(message, isDeadlock = false) {
-    const secs = String(Math.floor(state.tickCounter * 0.25)).padStart(2, "0");
-    const entry = document.createElement("div");
-    entry.className = isDeadlock ? "log-entry log-deadlock" : "log-entry";
-    entry.innerHTML = `<strong>[00:${secs}]</strong> ${message}`;
-    dom.eventLog.prepend(entry);
-    if (dom.eventLog.children.length > 60) {
-      dom.eventLog.removeChild(dom.eventLog.lastChild);
+  function addLog(message, isDeadlock = false, localization = null) {
+    const record = { message, isDeadlock, localization, tick: state.tickCounter };
+    state.eventEntries.push(record);
+    if (state.eventEntries.length > 60) state.eventEntries.shift();
+    dom.eventLog.prepend(createLogElement(record));
+    while (dom.eventLog.children.length > 60) dom.eventLog.removeChild(dom.eventLog.lastChild);
+  }
+
+  function createLogElement(record) {
+    const t = I18N[state.lang];
+    const secs = String(Math.floor(record.tick * 0.25)).padStart(2, "0");
+    let message = record.message;
+    if (record.localization) {
+      const localized = t.logs[record.localization.key];
+      message = typeof localized === "function" ? localized(...record.localization.args) : localized;
     }
+    const entry = document.createElement("div");
+    entry.className = record.isDeadlock ? "log-entry log-deadlock" : "log-entry";
+    const time = document.createElement("strong");
+    time.textContent = `[00:${secs}]`;
+    const content = document.createElement("span");
+    content.textContent = message;
+    entry.append(time, content);
+    return entry;
+  }
+
+  function renderEventLog() {
+    const liveMode = dom.eventLog.getAttribute("aria-live") || "polite";
+    dom.eventLog.setAttribute("aria-live", "off");
+    dom.eventLog.replaceChildren(...state.eventEntries.slice().reverse().map(createLogElement));
+    dom.eventLog.setAttribute("aria-live", liveMode);
   }
 
   // Execute a single simulation tick
@@ -317,7 +434,7 @@
           p.state = "HUNGRY";
           p.activeLine = 1;
           state.activeCodeLine = 1;
-          addLog(t.logs.hungry(id));
+          addLog(t.logs.hungry(id), false, { key: "hungry", args: [id] });
         }
       } else if (p.state === "HUNGRY") {
         p.waitSeconds += 0.25;
@@ -332,10 +449,15 @@
           p.hasLeft = false;
           p.meals += 1;
           p.state = "THINKING";
+          p.successPulse = true;
+          window.setTimeout(() => {
+            p.successPulse = false;
+            updateSVGScene();
+          }, 1100);
           p.timer = randInt(6, 15);
           p.activeLine = state.algorithm === "monitor" ? 4 : 5;
           state.activeCodeLine = p.activeLine;
-          addLog(t.logs.finish(id));
+          addLog(t.logs.finish(id), false, { key: "finish", args: [id] });
         }
       }
     }
@@ -355,7 +477,7 @@
           state.spoons[rIdx] = p.id;
           p.hasRight = true;
           state.activeCodeLine = 2;
-          addLog(t.logs.pickRight(p.id, rIdx));
+          addLog(t.logs.pickRight(p.id, rIdx), false, { key: "pickRight", args: [p.id, rIdx] });
         }
       } else if (!p.hasLeft) {
         p.activeLine = 3;
@@ -378,10 +500,10 @@
           state.spoons[firstIdx] = p.id;
           if (isOdd) {
             p.hasRight = true;
-            addLog(t.logs.pickRight(p.id, rIdx));
+            addLog(t.logs.pickRight(p.id, rIdx), false, { key: "pickRight", args: [p.id, rIdx] });
           } else {
             p.hasLeft = true;
-            addLog(t.logs.pickLeft(p.id, lIdx));
+            addLog(t.logs.pickLeft(p.id, lIdx), false, { key: "pickLeft", args: [p.id, lIdx] });
           }
           state.activeCodeLine = codeLine;
         }
@@ -410,7 +532,7 @@
           p.hasRight = true;
           p.activeLine = 1;
           state.activeCodeLine = 1;
-          addLog(t.logs.pickRight(p.id, rIdx));
+          addLog(t.logs.pickRight(p.id, rIdx), false, { key: "pickRight", args: [p.id, rIdx] });
         }
       } else if (p.hasRight && !p.hasLeft) {
         p.activeLine = 2;
@@ -432,7 +554,7 @@
         p.timer = p.maxTimer;
         p.activeLine = 3;
         state.activeCodeLine = 3;
-        addLog(t.logs.pickBoth(p.id, rIdx, lIdx));
+        addLog(t.logs.pickBoth(p.id, rIdx, lIdx), false, { key: "pickBoth", args: [p.id, rIdx, lIdx] });
       }
     }
   }
@@ -443,7 +565,7 @@
     p.timer = p.maxTimer;
     p.activeLine = eatCodeLine;
     state.activeCodeLine = eatCodeLine;
-    addLog(t.logs.eat(p.id));
+    addLog(t.logs.eat(p.id), false, { key: "eat", args: [p.id] });
   }
 
   // Automatic deadlock detector
@@ -461,8 +583,8 @@
       });
       stopLoop();
       const t = I18N[state.lang];
-      setStatusBanner("deadlock", t.statusDeadlock);
-      addLog(t.logs.deadlock, true);
+      setStatusBanner("deadlock", t.statusDeadlock, "deadlock");
+      addLog(t.logs.deadlock, true, { key: "deadlock", args: [] });
     }
   }
 
@@ -488,184 +610,148 @@
     });
 
     state.activeCodeLine = 3;
-    addLog(I18N[state.lang].logs.forceDeadlock, true);
+    addLog(I18N[state.lang].logs.forceDeadlock, true, { key: "forceDeadlock", args: [] });
     checkDeadlock();
     updateAllUI();
   }
 
-  // Build circular table SVG elements
+  // Build the illustrated table and its featureless, masked philosophers.
   function buildSVGScene() {
     const svg = dom.tableSvg;
-    svg.innerHTML = "";
     const ns = "http://www.w3.org/2000/svg";
     const cx = 300;
     const cy = 260;
-    const tableR = 148;
-    const philR = 208;
-    const bowlR = 110;
     const N = state.count;
+    const make = (tag, attrs = {}, parent = svg) => {
+      const el = document.createElementNS(ns, tag);
+      Object.entries(attrs).forEach(([key, value]) => el.setAttribute(key, value));
+      parent.appendChild(el);
+      return el;
+    };
+    svg.innerHTML = "";
 
-    // Circular dining table
-    const tableCircle = document.createElementNS(ns, "circle");
-    tableCircle.setAttribute("cx", cx);
-    tableCircle.setAttribute("cy", cy);
-    tableCircle.setAttribute("r", tableR);
-    tableCircle.setAttribute("fill", "#1e293b");
-    tableCircle.setAttribute("stroke", "#475569");
-    tableCircle.setAttribute("stroke-width", "4");
-    svg.appendChild(tableCircle);
+    const defs = make("defs");
+    const gradient = (id, type, attrs, stops) => {
+      const grad = make(type, { id, ...attrs }, defs);
+      stops.forEach(([offset, color, opacity]) => make("stop", { offset, "stop-color": color, ...(opacity ? { "stop-opacity": opacity } : {}) }, grad));
+    };
+    gradient("tableFill", "radialGradient", { cx: "48%", cy: "42%", r: "72%" }, [["0%", "#163d55"], ["72%", "#0b263a"], ["100%", "#081a2b"]]);
+    gradient("centerFill", "radialGradient", { cx: "38%", cy: "30%", r: "78%" }, [["0%", "#163b50"], ["100%", "#071827"]]);
+    gradient("spoonMetal", "linearGradient", { x1: "0", y1: "0", x2: "1", y2: "0" }, [["0%", "#5f9caf"], ["38%", "#d7f6fb"], ["100%", "#75b4c7"]]);
+    [["softGlow", 2.1], ["tinyGlow", 1.5], ["cyanGlow", 4], ["goldGlow", 3.5], ["redGlow", 4.5]].forEach(([id, blur]) => {
+      const filter = make("filter", { id, x: "-60%", y: "-60%", width: "220%", height: "220%" }, defs);
+      const gaussian = make("feGaussianBlur", { stdDeviation: blur }, filter);
+      gaussian.setAttribute("result", "glow");
+      const merge = make("feMerge", {}, filter);
+      make("feMergeNode", { in: "glow" }, merge);
+      make("feMergeNode", { in: "SourceGraphic" }, merge);
+    });
 
-    // Central rice pot
-    const centerPot = document.createElementNS(ns, "circle");
-    centerPot.setAttribute("cx", cx);
-    centerPot.setAttribute("cy", cy);
-    centerPot.setAttribute("r", "34");
-    centerPot.setAttribute("fill", "#0f172a");
-    centerPot.setAttribute("stroke", "#64748b");
-    centerPot.setAttribute("stroke-width", "2");
-    svg.appendChild(centerPot);
+    make("ellipse", { cx, cy: cy + 7, rx: 185, ry: 173, class: "table-aura" });
+    make("circle", { cx, cy, r: 151, class: "table-rim" });
+    make("circle", { cx, cy, r: 143, class: "table-inner-rim" });
+    make("circle", { cx, cy, r: 131, class: "table-inlay" });
+    make("circle", { cx, cy, r: 147, class: "table-highlight" });
 
-    const centerEmoji = document.createElementNS(ns, "text");
-    centerEmoji.setAttribute("x", cx);
-    centerEmoji.setAttribute("y", cy + 8);
-    centerEmoji.setAttribute("text-anchor", "middle");
-    centerEmoji.setAttribute("font-size", "24");
-    centerEmoji.textContent = "🍲";
-    svg.appendChild(centerEmoji);
-
-    // Render sages and rice bowls
     for (let i = 0; i < N; i++) {
       const angle = (2 * Math.PI * i) / N - Math.PI / 2;
-      const px = cx + philR * Math.cos(angle);
-      const py = cy + philR * Math.sin(angle);
-      const bx = cx + bowlR * Math.cos(angle);
-      const by = cy + bowlR * Math.sin(angle);
+      make("line", {
+        x1: (cx + 147 * Math.cos(angle)).toFixed(2), y1: (cy + 147 * Math.sin(angle)).toFixed(2),
+        x2: (cx + 196 * Math.cos(angle)).toFixed(2), y2: (cy + 196 * Math.sin(angle)).toFixed(2),
+        class: "spoon-connection"
+      });
+    }
 
-      // Rice bowl in front of the sage
-      const bowl = document.createElementNS(ns, "circle");
-      bowl.setAttribute("cx", bx);
-      bowl.setAttribute("cy", by);
-      bowl.setAttribute("r", "16");
-      bowl.setAttribute("fill", "#f8fafc");
-      bowl.setAttribute("stroke", "#94a3b8");
-      bowl.setAttribute("stroke-width", "2.5");
-      svg.appendChild(bowl);
+    const deadlockLayer = make("g", { id: "deadlock-loop-layer", display: "none", "aria-hidden": "true" });
+    make("circle", { cx, cy, r: 174, class: "deadlock-loop" }, deadlockLayer);
+    for (let i = 0; i < N; i++) {
+      const angle = (2 * Math.PI * i) / N - Math.PI / 2;
+      const x = cx + 174 * Math.cos(angle);
+      const y = cy + 174 * Math.sin(angle);
+      make("path", { d: "M -5 -4 L 5 0 L -5 4 Z", transform: `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${((angle * 180) / Math.PI) + 90})`, class: "deadlock-arrow" }, deadlockLayer);
+    }
 
-      // Sage node group
-      const pGroup = document.createElementNS(ns, "g");
-      pGroup.setAttribute("id", `phil-node-${i}`);
-      pGroup.setAttribute("class", "philosopher-node phil-thinking");
-      pGroup.setAttribute("transform", `translate(${px}, ${py})`);
+    // Central shared-resource pool.
+    make("circle", { cx, cy, r: 42, class: "table-center" });
+    make("path", { d: `M ${cx - 13} ${cy - 5} Q ${cx} ${cy + 2} ${cx + 13} ${cy - 5} L ${cx + 10} ${cy + 7} Q ${cx} ${cy + 13} ${cx - 10} ${cy + 7} Z`, class: "center-rice" });
+    make("path", { d: `M ${cx - 10} ${cy - 6} Q ${cx} ${cy - 1} ${cx + 10} ${cy - 6}`, fill: "none", stroke: "#f4d9a4", "stroke-width": "1.5", "stroke-linecap": "round" });
+    make("path", { d: `M ${cx - 4} ${cy - 15} Q ${cx - 8} ${cy - 20} ${cx - 3} ${cy - 23} M ${cx + 4} ${cy - 15} Q ${cx + 8} ${cy - 20} ${cx + 3} ${cy - 23}`, fill: "none", stroke: "#75cbdc", "stroke-width": "1.1", "stroke-linecap": "round", opacity: ".7" });
+    const centerLabel = make("text", { id: "center-label", x: cx, y: cy + 27, class: "center-label", "text-anchor": "middle" });
 
-      pGroup.addEventListener("click", () => {
-        const phil = state.philosophers[i];
-        if (!state.isDeadlocked && phil.state === "THINKING") {
-          phil.state = "HUNGRY";
-          phil.activeLine = 1;
-          addLog(I18N[state.lang].logs.hungry(i));
+    // Keep the original simple philosopher markers around the table.
+    for (let i = 0; i < N; i++) {
+      const angle = (2 * Math.PI * i) / N - Math.PI / 2;
+      const px = cx + 208 * Math.cos(angle);
+      const py = cy + 208 * Math.sin(angle);
+
+      const node = make("g", {
+        id: `phil-node-${i}`,
+        class: "philosopher-node phil-thinking",
+        transform: `translate(${px.toFixed(1)}, ${py.toFixed(1)})`,
+        role: "button",
+        tabindex: "0",
+        "aria-disabled": "false"
+      });
+      const title = make("title", {}, node);
+      title.setAttribute("id", `phil-title-${i}`);
+      make("circle", { r: 32, class: "phil-ring" }, node);
+      make("text", { id: `phil-label-${i}`, y: -4, class: "phil-label" }, node);
+      make("text", { id: `phil-state-${i}`, y: 13, class: "phil-state" }, node);
+      make("rect", { x: -22, y: 21, width: 44, height: 4, rx: 2, class: "phil-progress-track" }, node);
+      make("rect", { id: `phil-prog-${i}`, x: -22, y: 21, width: 0, height: 4, rx: 2, class: "phil-progress" }, node);
+
+      const activate = () => {
+        const philosopher = state.philosophers[i];
+        if (!state.isDeadlocked && philosopher.state === "THINKING") {
+          philosopher.state = "HUNGRY";
+          philosopher.activeLine = 1;
+          addLog(I18N[state.lang].logs.hungry(i), false, { key: "hungry", args: [i] });
           updateAllUI();
         }
+      };
+      node.addEventListener("click", activate);
+      node.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          activate();
+        }
       });
-
-      const ring = document.createElementNS(ns, "circle");
-      ring.setAttribute("class", "phil-ring");
-      ring.setAttribute("r", "32");
-      ring.setAttribute("stroke-width", "3.5");
-      pGroup.appendChild(ring);
-
-      const titleTxt = document.createElementNS(ns, "text");
-      titleTxt.setAttribute("id", `phil-label-${i}`);
-      titleTxt.setAttribute("y", "-4");
-      titleTxt.setAttribute("text-anchor", "middle");
-      titleTxt.setAttribute("fill", "#f8fafc");
-      titleTxt.setAttribute("font-size", "12");
-      titleTxt.setAttribute("font-weight", "700");
-      pGroup.appendChild(titleTxt);
-
-      const stateTxt = document.createElementNS(ns, "text");
-      stateTxt.setAttribute("id", `phil-state-${i}`);
-      stateTxt.setAttribute("y", "13");
-      stateTxt.setAttribute("text-anchor", "middle");
-      stateTxt.setAttribute("fill", "#cbd5e1");
-      stateTxt.setAttribute("font-size", "10.5");
-      pGroup.appendChild(stateTxt);
-
-      // Eating progress bar
-      const progBg = document.createElementNS(ns, "rect");
-      progBg.setAttribute("x", "-22");
-      progBg.setAttribute("y", "21");
-      progBg.setAttribute("width", "44");
-      progBg.setAttribute("height", "4");
-      progBg.setAttribute("rx", "2");
-      progBg.setAttribute("fill", "#0f172a");
-      pGroup.appendChild(progBg);
-
-      const progFill = document.createElementNS(ns, "rect");
-      progFill.setAttribute("id", `phil-prog-${i}`);
-      progFill.setAttribute("x", "-22");
-      progFill.setAttribute("y", "21");
-      progFill.setAttribute("width", "0");
-      progFill.setAttribute("height", "4");
-      progFill.setAttribute("rx", "2");
-      progFill.setAttribute("fill", "#10b981");
-      pGroup.appendChild(progFill);
-
-      svg.appendChild(pGroup);
     }
 
-    // Render spoons placed between bowls
+    // Each spoon is an actual shared resource that travels to its holder.
     for (let s = 0; s < N; s++) {
-      const sGroup = document.createElementNS(ns, "g");
-      sGroup.setAttribute("id", `spoon-node-${s}`);
-      sGroup.setAttribute("class", "spoon-group");
-
-      const handle = document.createElementNS(ns, "rect");
-      handle.setAttribute("x", "-2.5");
-      handle.setAttribute("y", "-16");
-      handle.setAttribute("width", "5");
-      handle.setAttribute("height", "24");
-      handle.setAttribute("rx", "2.5");
-      handle.setAttribute("fill", "#cbd5e1");
-      sGroup.appendChild(handle);
-
-      const head = document.createElementNS(ns, "ellipse");
-      head.setAttribute("cx", "0");
-      head.setAttribute("cy", "-19");
-      head.setAttribute("rx", "5.5");
-      head.setAttribute("ry", "8");
-      head.setAttribute("fill", "#f8fafc");
-      sGroup.appendChild(head);
-
-      const numTxt = document.createElementNS(ns, "text");
-      numTxt.setAttribute("y", "19");
-      numTxt.setAttribute("text-anchor", "middle");
-      numTxt.setAttribute("fill", "#94a3b8");
-      numTxt.setAttribute("font-size", "10");
-      numTxt.setAttribute("font-weight", "700");
-      numTxt.textContent = `${s + 1}`;
-      sGroup.appendChild(numTxt);
-
-      svg.appendChild(sGroup);
+      const spoon = make("g", { id: `spoon-node-${s}`, class: "spoon-group", role: "img" });
+      make("rect", { x: -1.6, y: -15, width: 3.2, height: 23, rx: 1.6, class: "spoon-handle" }, spoon);
+      make("ellipse", { cx: 0, cy: -18, rx: 4.5, ry: 6.5, class: "spoon-head" }, spoon);
+      make("text", { y: 17, class: "spoon-number" }, spoon).textContent = `${s + 1}`;
     }
+    updateSVGScene();
   }
 
-  // Update spoon positions and sage states in the SVG scene
+  // Update labels, access names, the deadlock cycle, and animated spoon positions.
   function updateSVGScene() {
     const cx = 300;
     const cy = 260;
     const N = state.count;
     const t = I18N[state.lang];
+    const centerLabel = document.getElementById("center-label");
+    if (centerLabel) centerLabel.textContent = t.centerLabel;
+    dom.tableSvg.setAttribute("aria-label", t.svgLabel);
 
     state.philosophers.forEach((p, i) => {
       const node = document.getElementById(`phil-node-${i}`);
       const labelEl = document.getElementById(`phil-label-${i}`);
       const stateEl = document.getElementById(`phil-state-${i}`);
       const progEl = document.getElementById(`phil-prog-${i}`);
+      const titleEl = document.getElementById(`phil-title-${i}`);
       if (!node) return;
 
-      node.setAttribute("class", `philosopher-node phil-${p.state.toLowerCase()}`);
+      node.setAttribute("class", `philosopher-node phil-${p.state.toLowerCase()}${p.successPulse ? " phil-success" : ""}`);
+      node.setAttribute("aria-label", `${t.sagePrefix} ${i + 1}: ${t.states[p.state]}. ${p.state === "THINKING" ? t.philosopherAction : t.philosopherUnavailable}`);
+      node.setAttribute("aria-disabled", String(p.state !== "THINKING" || state.isDeadlocked));
       labelEl.textContent = `${t.sagePrefix} ${i + 1}`;
       stateEl.textContent = t.states[p.state];
+      titleEl.textContent = `${t.sagePrefix} ${i + 1} · ${t.states[p.state]}`;
 
       if (p.state === "EATING" && p.maxTimer > 0) {
         const ratio = Math.max(0, Math.min(1, p.timer / p.maxTimer));
@@ -675,28 +761,32 @@
       }
     });
 
-    // Move spoons toward the holding sage or return them to the table
+    const deadlockLayer = document.getElementById("deadlock-loop-layer");
+    if (deadlockLayer) {
+      deadlockLayer.setAttribute("display", state.isDeadlocked ? "inline" : "none");
+    }
+
     state.spoons.forEach((holderId, s) => {
-      const sNode = document.getElementById(`spoon-node-${s}`);
-      if (!sNode) return;
+      const spoonNode = document.getElementById(`spoon-node-${s}`);
+      if (!spoonNode) return;
+      spoonNode.classList.toggle("spoon-held", holderId !== null);
+      spoonNode.setAttribute("aria-label", holderId === null ? t.spoonFree(s + 1) : t.spoonHeld(s + 1, holderId + 1));
 
       let targetAngle;
       let targetRadius;
-
       if (holderId === null) {
         targetAngle = (2 * Math.PI * s) / N - Math.PI / 2 - Math.PI / N;
-        targetRadius = 114;
+        targetRadius = 119;
       } else {
         const philAngle = (2 * Math.PI * holderId) / N - Math.PI / 2;
         const isRightHand = holderId === s;
         targetAngle = philAngle + (isRightHand ? -0.17 : 0.17);
-        targetRadius = 165;
+        targetRadius = 168;
       }
-
       const sx = cx + targetRadius * Math.cos(targetAngle);
       const sy = cy + targetRadius * Math.sin(targetAngle);
       const deg = (targetAngle * 180) / Math.PI + 90;
-      sNode.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(${deg.toFixed(1)})`);
+      spoonNode.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)}) rotate(${deg.toFixed(1)})`);
     });
   }
 
@@ -727,7 +817,7 @@
             <td><span class="state-pill pill-${p.state}">${t.states[p.state]}</span></td>
             <td dir="ltr">${spoonsHeld}</td>
             <td>${p.meals}</td>
-            <td>
+            <td dir="ltr">
               ${p.waitSeconds.toFixed(1)}s
               ${isStarving ? `<span class="starve-warn">${t.starveWarning}</span>` : ""}
             </td>
@@ -755,9 +845,13 @@
     });
   }
 
-  function setStatusBanner(type, text) {
+  function setStatusBanner(type, text, mode = null) {
+    const t = I18N[state.lang];
+    state.statusMode = mode || (type === "deadlock" ? "deadlock" : state.isRunning ? "running" : "ready");
     dom.statusBanner.className = `status-banner status-${type}`;
     dom.statusText.textContent = text;
+    document.getElementById("status-tag").textContent = t.statusTags[state.statusMode];
+    document.getElementById("control-readout-text").textContent = t.controlReadouts[state.statusMode];
   }
 
   function updateControlButtons() {
@@ -777,6 +871,7 @@
     updateMetricsTable();
     updatePseudocodeHighlight();
     updateControlButtons();
+    document.getElementById("resource-note").textContent = I18N[state.lang].resourceNote(state.count);
   }
 
   // Switch UI language between Arabic and English
@@ -784,20 +879,59 @@
     const t = I18N[state.lang];
     document.documentElement.lang = state.lang;
     document.documentElement.dir = t.dir;
+    document.title = state.lang === "ar" ? "مختبر عشاء الفلاسفة" : "Dining Philosophers Lab";
 
+    const setText = (id, value) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = value;
+    };
+    document.getElementById("welcome-title").innerHTML = t.welcomeTitle;
+    setText("welcome-kicker", t.welcomeKicker);
+    setText("welcome-description", t.welcomeDescription);
+    setText("welcome-entering", t.welcomeEntering);
+    setText("welcome-skip-label", t.welcomeSkip);
+    setText("brand-overline", t.brandOverline);
+    setText("live-label", t.liveLabel);
+    setText("controls-kicker", t.controlsKicker);
+    setText("controls-title", t.controlsTitle);
+    setText("stage-kicker", t.stageKicker);
+    setText("stage-title", t.stageTitle);
+    setText("stage-live-label", t.stageLive);
+    setText("stage-hint-copy", t.stageHint);
+    setText("legend-kicker", t.legendKicker);
+    setText("legend-thinking-name", t.legendThinkingName);
+    setText("legend-hungry-name", t.legendHungryName);
+    setText("legend-eating-name", t.legendEatingName);
+    setText("legend-deadlocked-name", t.legendDeadlockedName);
+    setText("metrics-kicker", t.metricsKicker);
+    setText("metrics-live-label", t.metricsLive);
+    setText("metrics-footnote", t.metricsFootnote);
+    setText("code-kicker", t.codeKicker);
+    setText("code-language-label", t.codeLanguage);
+    setText("log-kicker", t.logKicker);
+    setText("footer-caption", t.footerCaption);
+    setText("footer-note", t.footerNote);
+    setText("scene-coordinate-left", t.sceneCoordinate);
+    setText("control-readout-text", t.controlReadouts[state.statusMode]);
+    document.getElementById("controls-region").setAttribute("aria-label", t.ariaControls);
+    document.getElementById("telemetry-region").setAttribute("aria-label", t.ariaTelemetry);
+    document.getElementById("brand-link").setAttribute("aria-label", t.ariaBrand);
+    dom.countSlider.setAttribute("aria-label", t.countAria);
+    dom.speedSlider.setAttribute("aria-label", t.speedAria);
+    dom.pseudocodeBox.setAttribute("aria-label", t.pseudocodeLabel);
     dom.langToggle.textContent = t.langBtn;
+    dom.langToggle.setAttribute("aria-label", t.langButtonAria);
     document.getElementById("app-title").textContent = t.appTitle;
     document.getElementById("app-subtitle").textContent = t.appSubtitle;
     document.getElementById("lbl-algo").textContent = t.lblAlgo;
     document.getElementById("lbl-count").textContent = t.lblCount;
     document.getElementById("lbl-speed").textContent = t.lblSpeed;
-    dom.btnStart.textContent = t.btnStart;
-    dom.btnPause.textContent = t.btnPause;
-    dom.btnStep.textContent = t.btnStep;
-    dom.btnDeadlock.textContent = t.btnDeadlock;
-    dom.btnReset.textContent = t.btnReset;
+    setText("btn-start-label", t.btnStart);
+    setText("btn-pause-label", t.btnPause);
+    setText("btn-step-label", t.btnStep);
+    setText("btn-deadlock-label", t.btnDeadlock);
+    setText("btn-reset-label", t.btnReset);
     dom.btnClearLog.textContent = t.btnClearLog;
-    document.getElementById("stage-hint").textContent = t.stageHint;
     document.getElementById("lbl-legend-title").textContent = t.lblLegendTitle;
     document.getElementById("leg-thinking").textContent = t.legThinking;
     document.getElementById("leg-hungry").textContent = t.legHungry;
@@ -812,6 +946,8 @@
     document.getElementById("th-wait").textContent = t.thWait;
     document.getElementById("lbl-code-title").textContent = t.lblCodeTitle;
     document.getElementById("lbl-log-title").textContent = t.lblLogTitle;
+    dom.speedValue.textContent = `${state.speed}${t.speedUnit}`;
+    document.getElementById("os-mapping-text").innerHTML = t.osMapping;
 
     // Update dropdown menu options
     Array.from(dom.algoSelect.options).forEach((opt) => {
@@ -819,14 +955,11 @@
     });
 
     updateAlgoDescription();
-    if (state.isDeadlocked) {
-      setStatusBanner("deadlock", t.statusDeadlock);
-    } else if (state.isRunning) {
-      setStatusBanner("normal", t.statusRunning);
-    } else {
-      setStatusBanner("normal", t.statusReady);
-    }
+    const mode = state.isDeadlocked ? "deadlock" : state.isRunning ? "running" : state.statusMode;
+    const statusText = { ready: t.statusReady, running: t.statusRunning, paused: t.statusPaused, deadlock: t.statusDeadlock }[mode];
+    setStatusBanner(mode === "deadlock" ? "deadlock" : "normal", statusText, mode);
     updateAllUI();
+    renderEventLog();
   }
 
   // Bind UI event listeners
@@ -853,7 +986,7 @@
 
   dom.speedSlider.addEventListener("input", (e) => {
     state.speed = Number(e.target.value);
-    dom.speedValue.textContent = `${state.speed}x`;
+    dom.speedValue.textContent = `${state.speed}${I18N[state.lang].speedUnit}`;
     restartLoopIfRunning();
   });
 
@@ -861,24 +994,39 @@
 
   dom.btnPause.addEventListener("click", () => {
     stopLoop();
-    setStatusBanner("normal", I18N[state.lang].statusPaused);
+    setStatusBanner("normal", I18N[state.lang].statusPaused, "paused");
   });
 
   dom.btnStep.addEventListener("click", () => {
     stopLoop();
     stepSimulation();
     if (!state.isDeadlocked) {
-      setStatusBanner("normal", I18N[state.lang].statusPaused);
+      setStatusBanner("normal", I18N[state.lang].statusPaused, "paused");
     }
   });
 
   dom.btnDeadlock.addEventListener("click", triggerForceDeadlock);
   dom.btnReset.addEventListener("click", initSimulation);
   dom.btnClearLog.addEventListener("click", () => {
+    state.eventEntries = [];
     dom.eventLog.innerHTML = "";
   });
+
+  function finishWelcome() {
+    if (dom.welcomeScreen.classList.contains("is-leaving")) return;
+    const returnFocus = dom.welcomeScreen.contains(document.activeElement);
+    dom.welcomeScreen.classList.add("is-leaving");
+    dom.welcomeScreen.setAttribute("aria-hidden", "true");
+    dom.welcomeScreen.inert = true;
+    document.getElementById("app-container").inert = false;
+    if (returnFocus) dom.btnStart.focus({ preventScroll: true });
+  }
+
+  dom.welcomeSkip.addEventListener("click", finishWelcome);
 
   // Initial setup on page load
   applyLanguage();
   initSimulation();
+  dom.welcomeSkip.focus({ preventScroll: true });
+  window.setTimeout(finishWelcome, 5000);
 })();
