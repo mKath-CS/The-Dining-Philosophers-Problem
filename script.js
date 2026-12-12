@@ -15,7 +15,7 @@
         ready: "أنا أراقب حركة الموارد. شغّل المحاكاة أو اختر فيلسوفًا لتبدأ.",
         running: "تابع الملاعق حول الطاولة: كل واحدة مورد مشترك لا يستخدمه إلا فيلسوف واحد في اللحظة نفسها.",
         paused: "المحاكاة متوقفة مؤقتًا. استخدم «خطوة بخطوة» لتتبع طلب الموارد التالي.",
-        deadlock: "الجمود حلقة انتظار: كل فيلسوف يحتفظ بملعقة وينتظر الملعقة الأخرى. جرّب خوارزمية تكسر الحلقة."
+        deadlock: "هذا جمود: كل فيلسوف يمسك ملعقة وينتظر الثانية، فتوقّف التقدم. بدّل الخوارزمية لكسر حلقة الانتظار."
       },
       welcomeKicker: "مختبر التزامن",
       welcomeTitle: "خمسة فلاسفة.<br><em>موارد مشتركة.</em><br>هل ينتظر النظام إلى الأبد؟",
@@ -143,7 +143,7 @@
         ready: "I’m watching the shared resources. Start the simulation or select a philosopher to begin.",
         running: "Follow the spoons: each is a shared resource that only one philosopher can hold at a time.",
         paused: "The simulation is paused. Use Step to follow the next resource request.",
-        deadlock: "Deadlock is a waiting cycle: each philosopher holds one spoon and waits for another. Try an algorithm that breaks the cycle."
+        deadlock: "Deadlock: every philosopher holds one spoon and waits for another, so no one can proceed. Switch algorithms to break the cycle."
       },
       welcomeKicker: "CONCURRENCY LAB",
       welcomeTitle: "Five philosophers.<br><em>Shared resources.</em><br>Will the system wait forever?",
@@ -797,7 +797,12 @@
           updateAllUI();
         }
       };
-      node.addEventListener("click", activate);
+      node.addEventListener("click", (event) => {
+        activate();
+        if (event.detail > 0 && document.activeElement === node && typeof node.blur === "function") {
+          node.blur();
+        }
+      });
       node.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();

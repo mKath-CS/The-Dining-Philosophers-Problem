@@ -291,9 +291,6 @@
           fill="url(#hatBrimGrad)" stroke="#1C0F08" stroke-width="3.6" stroke-linejoin="round"/>
     <path d="M 542 124 C 584 118, 648 118, 734 132"
           fill="none" stroke="#AE764F" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-    <path class="hat-glint" d="M 548 124 C 590 116, 654 118, 714 129"
-          fill="none" stroke="#FFE6A8" stroke-width="4" stroke-linecap="round"
-          stroke-dasharray="20 260" stroke-dashoffset="210" opacity="0" filter="url(#tinyGlow)"/>
   </g>
   </g>
   </g>

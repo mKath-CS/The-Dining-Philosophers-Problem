@@ -1100,11 +1100,70 @@ input[type="range"] {
   opacity: .8;
 }
 
-.identity-0 { --cloak-color: #1a3b56; --cloak-edge: #68b3d1; --hood-color: #28516c; --collar-color: #10283c; --trim-color: #e9bd78; --hat-crown-color: #a96f3f; --hat-brim-color: #493126; --hat-band-color: #29211e; --hat-outline-color: #211917; --hat-edge-color: #e5b977; }
-.identity-1 { --cloak-color: #263954; --cloak-edge: #7f9fe0; --hood-color: #344c70; --collar-color: #17253d; --trim-color: #84d8eb; --hat-crown-color: #8f5733; --hat-brim-color: #342729; --hat-band-color: #292331; --hat-outline-color: #1f191a; --hat-edge-color: #94d8e0; }
-.identity-2 { --cloak-color: #183e45; --cloak-edge: #68c5ad; --hood-color: #285c5b; --collar-color: #122d34; --trim-color: #e9c67d; --hat-crown-color: #ba804b; --hat-brim-color: #523728; --hat-band-color: #33241e; --hat-outline-color: #241a17; --hat-edge-color: #e5c17f; }
-.identity-3 { --cloak-color: #3a2b4d; --cloak-edge: #af8cd6; --hood-color: #4c3865; --collar-color: #251c38; --trim-color: #d7b4f0; --hat-crown-color: #805137; --hat-brim-color: #3b2c30; --hat-band-color: #29222c; --hat-outline-color: #21191d; --hat-edge-color: #c7a9df; }
-.identity-4 { --cloak-color: #4a3036; --cloak-edge: #d69282; --hood-color: #68464b; --collar-color: #2e202a; --trim-color: #f0c17b; --hat-crown-color: #a95c43; --hat-brim-color: #4b3031; --hat-band-color: #2f2225; --hat-outline-color: #241819; --hat-edge-color: #efad82; }
+.identity-0 {
+  --cloak-color: #1a3b56;
+  --cloak-edge: #68b3d1;
+  --hood-color: #28516c;
+  --collar-color: #10283c;
+  --trim-color: #e9bd78;
+  --hat-crown-color: #a96f3f;
+  --hat-brim-color: #493126;
+  --hat-band-color: #29211e;
+  --hat-outline-color: #211917;
+  --hat-edge-color: #e5b977;
+}
+
+.identity-1 {
+  --cloak-color: #263954;
+  --cloak-edge: #7f9fe0;
+  --hood-color: #344c70;
+  --collar-color: #17253d;
+  --trim-color: #84d8eb;
+  --hat-crown-color: #8f5733;
+  --hat-brim-color: #342729;
+  --hat-band-color: #292331;
+  --hat-outline-color: #1f191a;
+  --hat-edge-color: #94d8e0;
+}
+
+.identity-2 {
+  --cloak-color: #183e45;
+  --cloak-edge: #68c5ad;
+  --hood-color: #285c5b;
+  --collar-color: #122d34;
+  --trim-color: #e9c67d;
+  --hat-crown-color: #ba804b;
+  --hat-brim-color: #523728;
+  --hat-band-color: #33241e;
+  --hat-outline-color: #241a17;
+  --hat-edge-color: #e5c17f;
+}
+
+.identity-3 {
+  --cloak-color: #3a2b4d;
+  --cloak-edge: #af8cd6;
+  --hood-color: #4c3865;
+  --collar-color: #251c38;
+  --trim-color: #d7b4f0;
+  --hat-crown-color: #805137;
+  --hat-brim-color: #3b2c30;
+  --hat-band-color: #29222c;
+  --hat-outline-color: #21191d;
+  --hat-edge-color: #c7a9df;
+}
+
+.identity-4 {
+  --cloak-color: #4a3036;
+  --cloak-edge: #d69282;
+  --hood-color: #68464b;
+  --collar-color: #2e202a;
+  --trim-color: #f0c17b;
+  --hat-crown-color: #a95c43;
+  --hat-brim-color: #4b3031;
+  --hat-band-color: #2f2225;
+  --hat-outline-color: #241819;
+  --hat-edge-color: #efad82;
+}
 
 .philosopher-node {
   cursor: pointer;
@@ -1121,8 +1180,10 @@ input[type="range"] {
   stroke-width: 3;
 }
 
+.philosopher-node:focus,
 .philosopher-node:focus-visible {
-  outline: none;
+  outline: none !important;
+  outline-offset: 0 !important;
 }
 
 .philosopher-node:focus-visible .phil-ring {
@@ -1597,7 +1658,7 @@ input[type="range"] {
   border-bottom: 0;
 }
 
-.log-entry > :not(strong) {
+.log-entry> :not(strong) {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -1674,10 +1735,10 @@ html[dir="rtl"] .lab-companion {
 }
 
 .main-grid,
-.main-grid > *,
-.telemetry-column > *,
-.panel-heading > div,
-.stage-heading > div {
+.main-grid>*,
+.telemetry-column>*,
+.panel-heading>div,
+.stage-heading>div {
   min-width: 0;
 }
 
@@ -1783,7 +1844,9 @@ html[dir="rtl"] .lab-companion {
 }
 
 @keyframes companion-caret {
-  50% { opacity: 0; }
+  50% {
+    opacity: 0;
+  }
 }
 
 .companion-toggle:focus-visible {
@@ -1808,27 +1871,63 @@ html[dir="rtl"] .lab-companion {
 }
 
 @keyframes companion-hat-tip {
-  0%, 100% { transform: rotate(10deg) translateY(0); }
-  20% { transform: rotate(10deg) translateY(0); }
-  42% { transform: rotate(5deg) translateY(-3px); }
-  58% { transform: rotate(-4deg) translateY(-6px); }
-  78% { transform: rotate(1deg) translateY(-2px); }
+  0%, 100% {
+    transform: rotate(10deg) translateY(0);
+  }
+
+  20% {
+    transform: rotate(10deg) translateY(0);
+  }
+
+  42% {
+    transform: rotate(5deg) translateY(-3px);
+  }
+
+  58% {
+    transform: rotate(-4deg) translateY(-6px);
+  }
+
+  78% {
+    transform: rotate(1deg) translateY(-2px);
+  }
 }
 
 @keyframes companion-hat-glint {
-  0%, 18%, 100% { opacity: 0; stroke-dashoffset: 210; }
-  40% { opacity: .9; }
-  72% { opacity: .72; stroke-dashoffset: -115; }
+  0%, 18%, 100% {
+    opacity: 0;
+    stroke-dashoffset: 210;
+  }
+
+  40% {
+    opacity: .9;
+  }
+
+  72% {
+    opacity: .72;
+    stroke-dashoffset: -115;
+  }
 }
 
 @keyframes companion-reach-for-hat {
-  0%, 100% { transform: rotate(0deg) scaleY(1); }
-  24% { transform: rotate(-18deg) scaleY(1.08); }
-  48%, 68% { transform: rotate(-137deg) scaleY(1.32); }
-  82% { transform: rotate(-72deg) scaleY(1.12); }
+  0%, 100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+
+  24% {
+    transform: rotate(-18deg) scaleY(1.08);
+  }
+
+  48%, 68% {
+    transform: rotate(-137deg) scaleY(1.32);
+  }
+
+  82% {
+    transform: rotate(-72deg) scaleY(1.12);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .lab-companion.is-hat-tip #fedora-hat,
   .lab-companion.is-hat-tip #near-arm,
   .lab-companion.is-hat-tip .hat-glint,
@@ -1844,12 +1943,30 @@ html[dir="rtl"] .lab-companion {
 }
 
 .lab-companion[data-mood="deadlock"] .companion-image {
-  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)) drop-shadow(0 0 12px rgba(255, 95, 113, .42));
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, .35)) drop-shadow(0 0 15px rgba(255, 95, 113, .62)) drop-shadow(0 0 30px rgba(255, 65, 88, .28));
+}
+
+.lab-companion[data-mood="deadlock"] .companion-panel {
+  border-color: rgba(255, 95, 113, .46);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, .34), 0 0 24px rgba(255, 70, 91, .18);
+}
+
+.lab-companion[data-mood="deadlock"] .companion-prompt {
+  border-color: rgba(255, 95, 113, .68);
+  color: #ffadb5;
+  box-shadow: 0 0 16px rgba(255, 76, 97, .38);
 }
 
 @keyframes companion-arrive {
-  from { opacity: 0; transform: translateY(6px) scale(.98); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 900px) {
