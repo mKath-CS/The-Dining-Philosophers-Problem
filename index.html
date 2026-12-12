@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#071425" />
   <meta name="description" content="مختبر تفاعلي لاستكشاف مشكلة عشاء الفلاسفة والتزامن والجمود في نظم التشغيل." />
   <title>مختبر الحكماء | The Dining Philosophers Lab</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=3" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -235,6 +235,10 @@
       <stop offset="50%" stop-color="#EAE4FF" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
+    <filter id="hatGlow" x="-40%" y="-200%" width="180%" height="500%">
+      <feGaussianBlur stdDeviation="2.5" result="softGlow"/>
+      <feMerge><feMergeNode in="softGlow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
     <path id="fullBodyPath"
           d="M 92 140
              C 116 176, 112 232, 90 278
@@ -459,6 +463,9 @@
           fill="url(#hatBrimGrad)" stroke="#1C0F08" stroke-width="3.6" stroke-linejoin="round"/>
     <path d="M 542 124 C 584 118, 648 118, 734 132"
           fill="none" stroke="#AE764F" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <path class="hat-glint" d="M 548 124 C 590 116, 654 118, 714 129"
+          fill="none" stroke="#FFE6A8" stroke-width="4" stroke-linecap="round"
+          stroke-dasharray="20 260" stroke-dashoffset="210" opacity="0" filter="url(#hatGlow)"/>
   </g>
   </g>
   </g>

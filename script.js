@@ -1011,7 +1011,7 @@
     companionGestureTimer = window.setTimeout(() => {
       dom.companion.classList.remove("is-inviting");
       companionGestureTimer = null;
-    }, 1250);
+    }, 1550);
   }
 
   function setStatusBanner(type, text, mode = null) {
@@ -1154,14 +1154,14 @@
       setCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
     }
 
-    dom.companion.classList.remove("is-greeting", "is-inviting");
+    dom.companion.classList.remove("is-hat-tip", "is-inviting");
     void dom.companion.offsetWidth;
-    dom.companion.classList.add("is-greeting");
+    dom.companion.classList.add("is-hat-tip");
     if (companionGestureTimer) clearTimeout(companionGestureTimer);
     companionGestureTimer = window.setTimeout(() => {
-      dom.companion.classList.remove("is-greeting");
+      dom.companion.classList.remove("is-hat-tip");
       companionGestureTimer = null;
-    }, 1250);
+    }, 1550);
   });
 
   document.addEventListener("keydown", (event) => {

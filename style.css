@@ -1671,7 +1671,6 @@ input[type="range"] {
 
 html[dir="rtl"] .lab-companion {
   inset-inline-start: max(1rem, env(safe-area-inset-right));
-  align-items: flex-end;
 }
 
 .main-grid,
@@ -1793,34 +1792,49 @@ html[dir="rtl"] .lab-companion {
   border-radius: 18px;
 }
 
-.lab-companion.is-greeting #fedora-hat,
+.lab-companion.is-hat-tip #fedora-hat,
 .lab-companion.is-inviting #fedora-hat {
-  animation: companion-hat-tip 1.15s cubic-bezier(.2, .75, .25, 1) 1 both !important;
+  animation: companion-hat-tip 1.5s cubic-bezier(.22, .75, .24, 1) 1 both !important;
 }
 
-.lab-companion.is-greeting #dino-art,
-.lab-companion.is-inviting #dino-art {
-  animation: companion-greeting-bob .72s ease-in-out 1 both !important;
+.lab-companion.is-hat-tip #near-arm,
+.lab-companion.is-inviting #near-arm {
+  animation: companion-reach-for-hat 1.5s cubic-bezier(.22, .75, .24, 1) 1 both !important;
+}
+
+.lab-companion.is-hat-tip .hat-glint,
+.lab-companion.is-inviting .hat-glint {
+  animation: companion-hat-glint 1.5s ease-out 1 both;
 }
 
 @keyframes companion-hat-tip {
-  0%, 100% { transform: rotate(10deg); }
-  24% { transform: rotate(7deg); }
-  52% { transform: rotate(-7deg); }
-  76% { transform: rotate(-2deg); }
+  0%, 100% { transform: rotate(10deg) translateY(0); }
+  20% { transform: rotate(10deg) translateY(0); }
+  42% { transform: rotate(5deg) translateY(-3px); }
+  58% { transform: rotate(-4deg) translateY(-6px); }
+  78% { transform: rotate(1deg) translateY(-2px); }
 }
 
-@keyframes companion-greeting-bob {
-  0%, 100% { transform: translateY(0); }
-  34% { transform: translateY(-3px); }
-  66% { transform: translateY(-1px); }
+@keyframes companion-hat-glint {
+  0%, 18%, 100% { opacity: 0; stroke-dashoffset: 210; }
+  40% { opacity: .9; }
+  72% { opacity: .72; stroke-dashoffset: -115; }
+}
+
+@keyframes companion-reach-for-hat {
+  0%, 100% { transform: rotate(0deg) scaleY(1); }
+  24% { transform: rotate(-18deg) scaleY(1.08); }
+  48%, 68% { transform: rotate(-137deg) scaleY(1.32); }
+  82% { transform: rotate(-72deg) scaleY(1.12); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lab-companion.is-greeting #fedora-hat,
-  .lab-companion.is-greeting #dino-art,
+  .lab-companion.is-hat-tip #fedora-hat,
+  .lab-companion.is-hat-tip #near-arm,
+  .lab-companion.is-hat-tip .hat-glint,
   .lab-companion.is-inviting #fedora-hat,
-  .lab-companion.is-inviting #dino-art {
+  .lab-companion.is-inviting #near-arm,
+  .lab-companion.is-inviting .hat-glint {
     animation: none !important;
   }
 }
