@@ -8,6 +8,8 @@
       langBtn: "English",
       langButtonAria: "التبديل إلى الإنجليزية",
       companionLabel: "افتح رفيق المختبر",
+      companionCloseLabel: "أغلق رفيق المختبر",
+      companionNudge: "أنا هنا إن احتجت إلى تلميح. اضغط على علامة الاستفهام لأشرح لك ما يحدث حول الطاولة.",
       companionTitle: "رفيق المختبر",
       companionTips: {
         ready: "أنا أراقب حركة الموارد. شغّل المحاكاة أو اختر فيلسوفًا لتبدأ.",
@@ -134,6 +136,8 @@
       langBtn: "عربي",
       langButtonAria: "Switch to Arabic",
       companionLabel: "Open the lab companion",
+      companionCloseLabel: "Close the lab companion",
+      companionNudge: "Need a hint? Tap the question mark and I’ll explain what is happening around the table.",
       companionTitle: "LAB COMPANION",
       companionTips: {
         ready: "I’m watching the shared resources. Start the simulation or select a philosopher to begin.",
@@ -326,6 +330,7 @@
     companionToggle: document.getElementById("companion-toggle"),
     companionPanel: document.getElementById("companion-panel"),
     companionMessage: document.getElementById("companion-message"),
+    companionPrompt: document.getElementById("companion-prompt"),
     langToggle: document.getElementById("lang-toggle"),
     algoSelect: document.getElementById("algo-select"),
     countSlider: document.getElementById("count-slider"),
@@ -928,6 +933,87 @@
     });
   }
 
+  let companionTypingTimer = null;
+  let companionGestureTimer = null;
+  let companionAttentionTimer = null;
+  let companionHasBeenSeen = false;
+
+  function typeCompanionMessage(message) {
+    if (companionTypingTimer) {
+      clearTimeout(companionTypingTimer);
+      companionTypingTimer = null;
+    }
+
+    const messageNode = dom.companionMessage;
+    messageNode.dataset.fullMessage = message;
+    messageNode.setAttribute("aria-live", "off");
+    messageNode.classList.remove("is-typing");
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      messageNode.textContent = message;
+      messageNode.setAttribute("aria-live", "polite");
+      return;
+    }
+
+    const characters = typeof Intl.Segmenter === "function"
+      ? Array.from(new Intl.Segmenter(state.lang, { granularity: "grapheme" }).segment(message), (part) => part.segment)
+      : Array.from(message);
+    let index = 0;
+    messageNode.textContent = "";
+    messageNode.classList.add("is-typing");
+
+    const typeNextCharacter = () => {
+      messageNode.textContent += characters[index];
+      index += 1;
+      if (index < characters.length) {
+        companionTypingTimer = window.setTimeout(typeNextCharacter, 24);
+      } else {
+        companionTypingTimer = null;
+        messageNode.classList.remove("is-typing");
+        messageNode.setAttribute("aria-live", "polite");
+      }
+    };
+
+    companionTypingTimer = window.setTimeout(typeNextCharacter, 24);
+  }
+
+  function setCompanionMessage(message) {
+    if (dom.companionPanel.hidden) {
+      if (companionTypingTimer) {
+        clearTimeout(companionTypingTimer);
+        companionTypingTimer = null;
+      }
+      dom.companionMessage.dataset.fullMessage = message;
+      dom.companionMessage.textContent = message;
+      dom.companionMessage.classList.remove("is-typing");
+      dom.companionMessage.setAttribute("aria-live", "polite");
+      return;
+    }
+    typeCompanionMessage(message);
+  }
+
+  function updateCompanionToggleLabel(isOpen) {
+    const t = I18N[state.lang];
+    dom.companionToggle.setAttribute("aria-label", isOpen ? t.companionCloseLabel : t.companionLabel);
+    dom.companionPrompt.textContent = isOpen ? "×" : "?";
+  }
+
+  function showCompanionInvitation() {
+    companionAttentionTimer = null;
+    if (companionHasBeenSeen || !dom.companionPanel.hidden) return;
+
+    companionHasBeenSeen = true;
+    dom.companionPanel.hidden = false;
+    dom.companionToggle.setAttribute("aria-expanded", "true");
+    dom.companion.classList.add("is-open", "is-inviting");
+    updateCompanionToggleLabel(true);
+    typeCompanionMessage(I18N[state.lang].companionNudge);
+    companionGestureTimer = window.setTimeout(() => {
+      dom.companion.classList.remove("is-inviting");
+      companionGestureTimer = null;
+    }, 1250);
+  }
+
   function setStatusBanner(type, text, mode = null) {
     const t = I18N[state.lang];
     state.statusMode = mode || (type === "deadlock" ? "deadlock" : state.isRunning ? "running" : "ready");
@@ -936,7 +1022,7 @@
     document.getElementById("status-tag").textContent = t.statusTags[state.statusMode];
     document.getElementById("control-readout-text").textContent = t.controlReadouts[state.statusMode];
     dom.companion.dataset.mood = state.statusMode;
-    dom.companionMessage.textContent = t.companionTips[state.statusMode];
+    setCompanionMessage(t.companionTips[state.statusMode]);
   }
 
   function updateControlButtons() {
@@ -1007,7 +1093,7 @@
     dom.langToggle.textContent = t.langBtn;
     dom.langToggle.setAttribute("aria-label", t.langButtonAria);
     setText("companion-title", t.companionTitle);
-    dom.companionToggle.setAttribute("aria-label", t.companionLabel);
+    updateCompanionToggleLabel(dom.companionToggle.getAttribute("aria-expanded") === "true");
     document.getElementById("app-title").textContent = t.appTitle;
     document.getElementById("app-subtitle").textContent = t.appSubtitle;
     document.getElementById("lbl-algo").textContent = t.lblAlgo;
@@ -1051,10 +1137,31 @@
 
   // Bind UI event listeners
   dom.companionToggle.addEventListener("click", () => {
+    companionHasBeenSeen = true;
+    if (companionAttentionTimer) {
+      clearTimeout(companionAttentionTimer);
+      companionAttentionTimer = null;
+    }
     const isOpen = dom.companionToggle.getAttribute("aria-expanded") === "true";
     dom.companionToggle.setAttribute("aria-expanded", String(!isOpen));
     dom.companionPanel.hidden = isOpen;
     dom.companion.classList.toggle("is-open", !isOpen);
+    updateCompanionToggleLabel(!isOpen);
+
+    if (!isOpen) {
+      typeCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
+    } else {
+      setCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
+    }
+
+    dom.companion.classList.remove("is-greeting", "is-inviting");
+    void dom.companion.offsetWidth;
+    dom.companion.classList.add("is-greeting");
+    if (companionGestureTimer) clearTimeout(companionGestureTimer);
+    companionGestureTimer = window.setTimeout(() => {
+      dom.companion.classList.remove("is-greeting");
+      companionGestureTimer = null;
+    }, 1250);
   });
 
   document.addEventListener("keydown", (event) => {
@@ -1062,6 +1169,8 @@
       dom.companionPanel.hidden = true;
       dom.companion.classList.remove("is-open");
       dom.companionToggle.setAttribute("aria-expanded", "false");
+      updateCompanionToggleLabel(false);
+      setCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
       dom.companionToggle.focus();
     }
   });
@@ -1128,6 +1237,10 @@
     dom.welcomeScreen.inert = true;
     document.getElementById("app-container").inert = false;
     if (returnFocus) dom.btnStart.focus({ preventScroll: true });
+    if (!companionHasBeenSeen) {
+      if (companionAttentionTimer) clearTimeout(companionAttentionTimer);
+      companionAttentionTimer = window.setTimeout(showCompanionInvitation, 11500);
+    }
   }
 
   dom.welcomeSkip.addEventListener("click", finishWelcome);
