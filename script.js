@@ -12,10 +12,14 @@
       companionNudge: "أنا هنا إن احتجت إلى تلميح. اضغط على علامة الاستفهام لأشرح لك ما يحدث حول الطاولة.",
       companionTitle: "رفيق المختبر",
       companionTips: {
-        ready: "أنا أراقب حركة الموارد. شغّل المحاكاة أو اختر فيلسوفًا لتبدأ.",
-        running: "تابع الملاعق حول الطاولة: كل واحدة مورد مشترك لا يستخدمه إلا فيلسوف واحد في اللحظة نفسها.",
         paused: "المحاكاة متوقفة مؤقتًا. استخدم «خطوة بخطوة» لتتبع طلب الموارد التالي.",
         deadlock: "هذا جمود: كل فيلسوف يمسك ملعقة وينتظر الثانية، فتوقّف التقدم. بدّل الخوارزمية لكسر حلقة الانتظار."
+      },
+      companionAlgorithmTips: {
+        naive: "الملاعق موارد حصرية دائمًا. في الوضع الساذج يلتقط الجميع اليمنى أولًا؛ وقد ينتظر كل فيلسوف اليسرى فتتشكل حلقة جمود.",
+        asymmetric: "الملاعق موارد حصرية دائمًا. يتبادل الفلاسفة ترتيب التقاط اليمنى واليسرى، فيُكسر الانتظار الدائري.",
+        arbitrator: "في تحديد السعة، يسمح المحكّم لما يصل إلى N−1 فيلسوفًا فقط بطلب الملاعق؛ فيبقى واحد خارج المنافسة وتنكسر حلقة الجمود. وتظل كل ملعقة حصرية.",
+        monitor: "الملاعق موارد حصرية دائمًا. يمنح المراقب الملعقتين معًا فقط؛ فلا ينتظر فيلسوف وهو ممسك بواحدة."
       },
       welcomeKicker: "مختبر التزامن",
       welcomeTitle: "خمسة فلاسفة.<br><em>موارد مشتركة.</em><br>هل ينتظر النظام إلى الأبد؟",
@@ -140,10 +144,14 @@
       companionNudge: "Need a hint? Tap the question mark and I’ll explain what is happening around the table.",
       companionTitle: "LAB COMPANION",
       companionTips: {
-        ready: "I’m watching the shared resources. Start the simulation or select a philosopher to begin.",
-        running: "Follow the spoons: each is a shared resource that only one philosopher can hold at a time.",
         paused: "The simulation is paused. Use Step to follow the next resource request.",
         deadlock: "Deadlock: every philosopher holds one spoon and waits for another, so no one can proceed. Switch algorithms to break the cycle."
+      },
+      companionAlgorithmTips: {
+        naive: "Spoons stay exclusive resources. In the naive approach, everyone picks up the right spoon first, so all can wait in a deadlock cycle.",
+        asymmetric: "Spoons stay exclusive resources. Philosophers alternate pickup order, breaking the circular-wait cycle.",
+        arbitrator: "Capacity limit: the arbitrator lets at most N−1 philosophers request spoons at once, keeping a full deadlock cycle from forming. Each spoon remains exclusive.",
+        monitor: "Spoons stay exclusive resources. The monitor grants both spoons together, so nobody waits while holding just one."
       },
       welcomeKicker: "CONCURRENCY LAB",
       welcomeTitle: "Five philosophers.<br><em>Shared resources.</em><br>Will the system wait forever?",
@@ -997,6 +1005,14 @@
     typeCompanionMessage(message);
   }
 
+  function getCompanionMessage(mode = state.statusMode) {
+    const t = I18N[state.lang];
+    if (mode === "deadlock") return t.companionTips.deadlock;
+
+    const algorithmTip = t.companionAlgorithmTips[state.algorithm];
+    return mode === "paused" ? `${algorithmTip} ${t.companionTips.paused}` : algorithmTip;
+  }
+
   function updateCompanionToggleLabel(isOpen) {
     const t = I18N[state.lang];
     dom.companionToggle.setAttribute("aria-label", isOpen ? t.companionCloseLabel : t.companionLabel);
@@ -1027,7 +1043,7 @@
     document.getElementById("status-tag").textContent = t.statusTags[state.statusMode];
     document.getElementById("control-readout-text").textContent = t.controlReadouts[state.statusMode];
     dom.companion.dataset.mood = state.statusMode;
-    setCompanionMessage(t.companionTips[state.statusMode]);
+    setCompanionMessage(getCompanionMessage(state.statusMode));
   }
 
   function updateControlButtons() {
@@ -1154,9 +1170,9 @@
     updateCompanionToggleLabel(!isOpen);
 
     if (!isOpen) {
-      typeCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
+      typeCompanionMessage(getCompanionMessage(state.statusMode));
     } else {
-      setCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
+      setCompanionMessage(getCompanionMessage(state.statusMode));
     }
 
     dom.companion.classList.remove("is-hat-tip", "is-inviting");
@@ -1175,7 +1191,7 @@
       dom.companion.classList.remove("is-open");
       dom.companionToggle.setAttribute("aria-expanded", "false");
       updateCompanionToggleLabel(false);
-      setCompanionMessage(I18N[state.lang].companionTips[state.statusMode]);
+      setCompanionMessage(getCompanionMessage(state.statusMode));
       dom.companionToggle.focus();
     }
   });
@@ -1198,6 +1214,7 @@
     } else {
       renderPseudocode();
     }
+    setCompanionMessage(getCompanionMessage(state.statusMode));
   });
 
   dom.countSlider.addEventListener("input", (e) => {
