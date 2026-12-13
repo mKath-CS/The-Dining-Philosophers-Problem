@@ -1273,3 +1273,300 @@
   dom.welcomeSkip.focus({ preventScroll: true });
   window.setTimeout(finishWelcome, 5000);
 })();
+/* How-to guide + "who is waiting for whom" view.
+   Runs after the simulation; it only reads what the page already shows. */
+(() => {
+  "use strict";
+
+  const TEXT = {
+    ar: {
+      help: "كيف أستخدمه؟",
+      close: "فهمت، لنبدأ",
+      guideTitle: "كيف تستخدم المختبر",
+      steps: [
+        ["اضبط الطاولة", "اختر الخوارزمية وعدد الفلاسفة وسرعة الزمن."],
+        ["شغّل أو تقدّم خطوة", "اضغط «تشغيل»، أو «خطوة بخطوة» لمتابعة كل طلب على مهل."],
+        ["اجعل فيلسوفًا يجوع", "انقر على أي فيلسوف يفكر ليطلب الملاعق."],
+        ["اتبع الأسهم", "السهم يبدأ من المنتظِر ويشير إلى من يحمل الملعقة التي يريدها. الرقم على السهم هو رقم الملعقة."],
+        ["ركّز على سلسلة واحدة", "مرّر المؤشر على فيلسوف أو على سطر في قائمة الانتظار لإبراز سلسلة انتظاره."],
+        ["اصنع الجمود ثم اكسره", "اضغط «افتعال الجمود» وشاهد الأسهم تغلق حلقة، ثم اختر خوارزمية أخرى."]
+      ],
+      kicker: "مخطط الانتظار",
+      title: "من ينتظر من؟",
+      arrows: "إظهار الأسهم",
+      none: "لا أحد ينتظر الآن.",
+      p: (n) => `الفيلسوف ${n}`,
+      waits: (a, b, s) => `الفيلسوف ${a} ينتظر الفيلسوف ${b} (الذي يحمل الملعقة ${s})`,
+      free: (a, s) => `الفيلسوف ${a}: الملعقة ${s} متاحة، وسيلتقطها في خطوة قادمة`,
+      seat: (a) => `الفيلسوف ${a} ينتظر إذن المحكّم`,
+      chain: "السلسلة",
+      cycle: "حلقة انتظار مغلقة، أي جمود:"
+    },
+    en: {
+      help: "How to use",
+      close: "Got it, let's start",
+      guideTitle: "How to use the lab",
+      steps: [
+        ["Set the table", "Pick an algorithm, the number of philosophers and the speed."],
+        ["Run or step", "Press Start, or use Step to follow one request at a time."],
+        ["Make someone hungry", "Click any thinking philosopher to request the spoons."],
+        ["Follow the arrows", "An arrow starts at the one waiting and points to whoever holds the spoon they need. The number on it is the spoon."],
+        ["Focus on one chain", "Hover a philosopher, or a line in the waiting list, to highlight that chain."],
+        ["Cause a deadlock, then break it", "Press Force deadlock and watch the arrows close into a ring. Then pick another algorithm."]
+      ],
+      kicker: "WAIT-FOR GRAPH",
+      title: "Who is waiting for whom?",
+      arrows: "Show arrows",
+      none: "Nobody is waiting right now.",
+      p: (n) => `Philosopher ${n}`,
+      waits: (a, b, s) => `Philosopher ${a} is waiting for Philosopher ${b} (who holds spoon ${s})`,
+      free: (a, s) => `Philosopher ${a}: spoon ${s} is free and will be picked up in a coming step`,
+      seat: (a) => `Philosopher ${a} is waiting for the arbitrator's permission`,
+      chain: "Chain",
+      cycle: "Closed waiting ring, so this is deadlock:"
+    }
+  };
+
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.getElementById("table-svg");
+  const tbody = document.getElementById("metrics-tbody");
+  const algo = document.getElementById("algo-select");
+  const t = () => TEXT[document.documentElement.lang === "en" ? "en" : "ar"];
+  let focused = null;
+
+  function el(tag, attrs = {}, parent) {
+    const node = tag.startsWith("svg:")
+      ? document.createElementNS(NS, tag.slice(4))
+      : document.createElement(tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  // ---------- Guide dialog ----------
+  const helpBtn = el("button", { type: "button", class: "btn btn-outline guide-open" });
+  document.querySelector(".header-actions").prepend(helpBtn);
+  const dialog = el("dialog", { class: "guide-dialog", "aria-labelledby": "guide-title" }, document.body);
+
+  function renderGuide() {
+    const s = t();
+    helpBtn.textContent = `? ${s.help}`;
+    dialog.innerHTML = `
+      <h2 id="guide-title">${s.guideTitle}</h2>
+      <ol>${s.steps.map(([h, d]) => `<li><strong>${h}</strong><span>${d}</span></li>`).join("")}</ol>
+      <form method="dialog"><button class="btn btn-primary">${s.close}</button></form>`;
+  }
+  helpBtn.addEventListener("click", () => dialog.showModal());
+
+  // Open once for first-time visitors, after the welcome screen.
+  const app = document.getElementById("app-container");
+  function firstVisit() {
+    try {
+      if (localStorage.getItem("dp-guide-seen")) return;
+      localStorage.setItem("dp-guide-seen", "1");
+    } catch (e) { return; }
+    dialog.showModal();
+  }
+  if (app.inert) {
+    const watch = new MutationObserver(() => {
+      if (!app.inert) { watch.disconnect(); firstVisit(); }
+    });
+    watch.observe(app, { attributes: true, attributeFilter: ["inert"] });
+  }
+
+  // ---------- Waiting panel ----------
+  const panel = el("section", { class: "telemetry-panel wait-panel", "aria-labelledby": "wait-title" });
+  panel.innerHTML = `
+    <div class="panel-heading">
+      <span class="section-index" aria-hidden="true">⇢</span>
+      <div><p class="eyebrow" id="wait-kicker"></p><h2 id="wait-title"></h2></div>
+      <label class="wait-toggle"><input type="checkbox" id="wait-arrows" checked><span></span></label>
+    </div>
+    <div class="wait-cycle" role="status" hidden></div>
+    <ul class="wait-list"></ul>`;
+  document.querySelector(".stage-card").after(panel);
+  const list = panel.querySelector(".wait-list");
+  const cycleBox = panel.querySelector(".wait-cycle");
+  const arrowsToggle = panel.querySelector("#wait-arrows");
+
+  // ---------- Read the table and work out who waits for whom ----------
+  function readRows() {
+    return Array.from(tbody.querySelectorAll("tr"), (tr) => {
+      const state = (tr.querySelector(".state-pill").className.match(/pill-([A-Z]+)/) || [])[1];
+      const held = Array.from(tr.cells[2].textContent.matchAll(/#(\d+)/g), (m) => Number(m[1]) - 1);
+      return { state, held };
+    });
+  }
+
+  function analyse() {
+    const rows = readRows();
+    const n = rows.length;
+    const holder = {};
+    rows.forEach((r, i) => r.held.forEach((s) => { holder[s] = i; }));
+    const busy = rows.filter((r) => r.held.length || r.state === "EATING").length;
+    const edges = [];
+    const notes = [];
+
+    rows.forEach((r, i) => {
+      if (r.state !== "HUNGRY" && r.state !== "DEADLOCKED") return;
+      const right = i;
+      const left = (i + 1) % n;
+      const order = algo.value === "asymmetric" && i % 2 === 0 ? [left, right] : [right, left];
+      const missing = order.filter((s) => holder[s] !== i);
+      if (!missing.length) return;
+      if (algo.value === "arbitrator" && !r.held.length && busy >= n - 1) {
+        notes.push({ from: i, type: "seat" });
+        return;
+      }
+      const wanted = algo.value === "monitor" ? missing : [missing[0]];
+      const blocked = wanted.filter((s) => holder[s] !== undefined);
+      if (!blocked.length) notes.push({ from: i, type: "free", spoon: wanted[0] });
+      blocked.forEach((s) => edges.push({ from: i, to: holder[s], spoon: s }));
+    });
+    return { n, rows, edges, notes };
+  }
+
+  function findCycle(edges) {
+    const path = [];
+    const done = new Set();
+    function visit(i) {
+      const at = path.indexOf(i);
+      if (at >= 0) return path.slice(at);
+      if (done.has(i)) return null;
+      path.push(i);
+      for (const e of edges.filter((x) => x.from === i)) {
+        const found = visit(e.to);
+        if (found) return found;
+      }
+      path.pop();
+      done.add(i);
+      return null;
+    }
+    for (const e of edges) {
+      const found = visit(e.from);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  // Everyone reachable by following arrows from one philosopher.
+  function chainFrom(start, edges) {
+    const seen = [start];
+    for (let k = 0; k < seen.length; k += 1) {
+      edges.forEach((e) => {
+        if (e.from === seen[k] && !seen.includes(e.to)) seen.push(e.to);
+      });
+    }
+    return seen;
+  }
+
+  // ---------- Drawing ----------
+  function drawArrows({ n, edges }, cycle) {
+    svg.querySelector("#wait-layer")?.remove();
+    if (!arrowsToggle.checked || !edges.length) return;
+    const layer = el("svg:g", { id: "wait-layer", "aria-hidden": "true" });
+    svg.insertBefore(layer, svg.querySelector(".philosopher-node"));
+    const chain = focused === null ? null : chainFrom(focused, edges);
+    const at = (angle, radius) => [300 + radius * Math.cos(angle), 260 + radius * Math.sin(angle)];
+    const angleOf = (i) => (2 * Math.PI * i) / n - Math.PI / 2;
+    const toward = ([x1, y1], [x2, y2], d) => {
+      const len = Math.hypot(x2 - x1, y2 - y1);
+      return [x1 + ((x2 - x1) / len) * d, y1 + ((y2 - y1) / len) * d];
+    };
+
+    edges.forEach((e) => {
+      const a = at(angleOf(e.from), 208);
+      const b = at(angleOf(e.to), 208);
+      const midAngle = Math.atan2((a[1] + b[1]) / 2 - 260, (a[0] + b[0]) / 2 - 300);
+      const c = at(midAngle, 98);
+      const start = toward(a, c, 47);
+      const end = toward(b, c, 50);
+      const inCycle = cycle && cycle.includes(e.from) && cycle[(cycle.indexOf(e.from) + 1) % cycle.length] === e.to;
+      const dim = chain && !chain.includes(e.from);
+      const g = el("svg:g", { class: `wait-edge${inCycle ? " in-cycle" : ""}${dim ? " dim" : ""}` }, layer);
+      el("svg:path", { d: `M ${start} Q ${c} ${end}`, class: "wait-line" }, g);
+      const tip = Math.atan2(end[1] - c[1], end[0] - c[0]) * 180 / Math.PI;
+      el("svg:path", { d: "M -9 -6 L 3 0 L -9 6 Z", class: "wait-head", transform: `translate(${end}) rotate(${tip})` }, g);
+      const x = 0.25 * start[0] + 0.5 * c[0] + 0.25 * end[0];
+      const y = 0.25 * start[1] + 0.5 * c[1] + 0.25 * end[1];
+      el("svg:circle", { cx: x, cy: y, r: 8, class: "wait-badge" }, g);
+      el("svg:text", { x, y: y + 3, class: "wait-num" }, g).textContent = e.spoon + 1;
+    });
+  }
+
+  function renderPanel({ rows, edges, notes }, cycle) {
+    const s = t();
+    panel.querySelector("#wait-kicker").textContent = s.kicker;
+    panel.querySelector("#wait-title").textContent = s.title;
+    panel.querySelector(".wait-toggle span").textContent = s.arrows;
+
+    const ring = (ids) => `<bdi dir="ltr">${ids.map((i) => i + 1).join(" → ")}</bdi>`;
+    const cycleHtml = cycle ? `${s.cycle} ${ring([...cycle, cycle[0]])}` : "";
+    cycleBox.hidden = !cycle;
+    if (cycleBox.innerHTML !== cycleHtml) cycleBox.innerHTML = cycleHtml;
+
+    const items = rows.map((_, i) => {
+      const lines = [
+        ...edges.filter((e) => e.from === i).map((e) => s.waits(i + 1, e.to + 1, e.spoon + 1)),
+        ...notes.filter((x) => x.from === i).map((x) => x.type === "seat" ? s.seat(i + 1) : s.free(i + 1, x.spoon + 1))
+      ];
+      if (!lines.length) return "";
+      // Follow the first arrow each time to show the chain.
+      const path = [i];
+      let next = edges.find((e) => e.from === i);
+      while (next) {
+        const repeat = path.includes(next.to);
+        path.push(next.to);
+        next = repeat ? null : edges.find((e) => e.from === path[path.length - 1]);
+      }
+      const chain = path.length > 2 ? `<small>${s.chain}: ${ring(path)}</small>` : "";
+      return `<li data-i="${i}" tabindex="0"${focused === i ? ' class="is-focused"' : ""}>${lines.join("<br>")}${chain}</li>`;
+    }).join("");
+
+    const html = items || `<li class="wait-empty">${s.none}</li>`;
+    // Rewrite only when something changed, so hover and focus stay put.
+    const key = html.replace(/ class="is-focused"/g, "");
+    if (list.dataset.key !== key) {
+      list.dataset.key = key;
+      list.innerHTML = html;
+    }
+    list.querySelectorAll("li[data-i]").forEach((li) => {
+      li.classList.toggle("is-focused", Number(li.dataset.i) === focused);
+    });
+  }
+
+  function refresh() {
+    const data = analyse();
+    const cycle = findCycle(data.edges);
+    drawArrows(data, cycle);
+    renderPanel(data, cycle);
+  }
+
+  function setFocus(i) {
+    if (focused === i) return;
+    focused = i;
+    refresh();
+  }
+
+  const indexFrom = (event) => {
+    const li = event.target.closest("li[data-i]");
+    if (li) return Number(li.dataset.i);
+    const node = event.target.closest(".philosopher-node");
+    return node ? Number(node.id.replace("phil-node-", "")) : null;
+  };
+  [svg, list].forEach((area) => {
+    area.addEventListener("pointerover", (e) => setFocus(indexFrom(e)));
+    area.addEventListener("pointerleave", () => setFocus(null));
+    area.addEventListener("focusin", (e) => setFocus(indexFrom(e)));
+    area.addEventListener("focusout", () => setFocus(null));
+  });
+
+  arrowsToggle.addEventListener("change", refresh);
+  algo.addEventListener("change", refresh);
+  new MutationObserver(refresh).observe(tbody, { childList: true });
+  new MutationObserver(() => { renderGuide(); refresh(); })
+    .observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+
+  renderGuide();
+  refresh();
+})();
